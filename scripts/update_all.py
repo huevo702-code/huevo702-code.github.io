@@ -910,44 +910,68 @@ def update_vt(session, site_dir, force=False):
 
 
 def update_hub_index(site_dir, results):
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    from build_consolidated import build_consolidated
+
+    payload = build_consolidated(site_dir)
     path = os.path.join(site_dir, "index.html")
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Normalize VT international tickers for clean cross-fund overlap aggregation
-    norm_vt = []
-    vt_map = {"BRK/B": "BRK.B", "005930": "005930.KS", "000660": "000660.KS", "ASML": "ASML.AS"}
-    for tk, nm, w in results["VT"]["top25"]:
-        norm_vt.append([vt_map.get(tk, tk), nm, w])
-
-    top25_obj = {
-        "FZROX": results["FZROX"]["top25"],
-        "VT": norm_vt,
-        "FZILX": results["FZILX"]["top25"],
-        "QNDX": results["QNDX"]["top25"],
+    boot_meta = {
+        "asof": payload["asof"],
+        "prevDate": payload["prevDate"],
+        "funds": [{k: v for k, v in f.items() if k != "closes"} for f in payload["funds"]],
     }
+    boot_js = "const BOOT_META = " + json.dumps(boot_meta, separators=(",", ":"), ensure_ascii=False) + ";"
+    content, n_b = re.subn(r"const BOOT_META = \{.*?\};", lambda _: boot_js, content, count=1)
+    assert n_b == 1, "Failed to update BOOT_META in index.html"
 
-    for fid in ("FZROX", "VT", "FZILX", "QNDX"):
-        r = results[fid]
-        # Update top nav tag default
-        content = re.sub(rf'(<span class="tag" id="nt-{fid}">)[^<]*(</span>)', rf'\g<1>${r["price"]:.2f}\g<2>', content, count=1)
-        # Update FUNDS entry price/prev/date/prevDate/dps
-        pat = rf"(id: '{fid}',[\s\S]*?price: )[0-9.]+(, prev: )[0-9.]+(, date: ')[^']+(', prevDate: ')[^']+(', dps: )[0-9.]+"
-        rep = rf"\g<1>{r['price']:.2f}\g<2>{r['prev']:.2f}\g<3>{r['asof']}\g<4>{r['prevDate']}\g<5>{r['dps']:.6f}"
-        content, n_sub = re.subn(pat, rep, content, count=1)
-        assert n_sub == 1, f"Failed to update FUNDS entry for {fid}"
+    # Update static after-market ticker strip
+    tot_chg, tot_div, tot_fee = 0.0, 0.0, 0.0
+    for f in boot_meta["funds"]:
+        i = f["idx"]
+        px, prev, dps, er = float(f["price"]), float(f["prev"]), float(f["dps"]), float(f["er"])
+        d_px = px - prev
+        d_pct = (d_px / prev * 100.0) if prev > 0 else 0.0
+        sgn = "−" if d_px < 0 else "+"
+        cls = "down" if d_px < 0 else "up"
+        content, n_p = re.subn(rf'(<span id="ts-{i}">)[^<]*(</span>)', rf'\g<1>${px:.2f}\g<2>', content, count=1)
+        assert n_p == 1, f"Failed to update #ts-{i}"
+        content, n_c = re.subn(rf'<span class="(?:up|down)" id="tc-{i}">[^<]*</span>',
+                               f'<span class="{cls}" id="tc-{i}">{sgn}{abs(d_pct):.2f}%</span>', content, count=1)
+        assert n_c == 1, f"Failed to update #tc-{i}"
+        shs = 10000.0 / px if px > 0 else 0.0
+        tot_chg += d_px * shs
+        tot_div += shs * dps
+        tot_fee += 10000.0 * (er / 100.0)
 
-    top25_js = "const TOP25 = " + json.dumps(top25_obj, separators=(",", ":"), ensure_ascii=False) + ";"
-    content, n_t = re.subn(r"const TOP25 = \{.*?\};", lambda _: top25_js, content, count=1)
-    assert n_t == 1, "Failed to update TOP25 in index.html"
-
-    asof = results["FZROX"]["asof"]
-    prev_d = results["FZROX"]["prevDate"]
+    asof = boot_meta["asof"]
+    prev_d = boot_meta["prevDate"]
     nl, pl, nf_d = d_short(asof), d_short(prev_d), d_full(asof)
-    content = re.sub(r'<p id="asofTxt">[^<]*</p>',
-                     f'<p id="asofTxt">{nf_d} settled closes · Enter dollar balances or share counts below — changes sync live into each fund\'s full Pocket app.</p>',
+    content, n_a = re.subn(r'(<span id="asofPill">)[^<]*(</span>)',
+                           rf'\g<1>{nf_d} Close Settled · Auto-updates Mon–Fri\g<2>', content, count=1)
+    assert n_a == 1, "Failed to update #asofPill"
+
+    # Update static $40K default KPIs
+    tot_val = 40000.0
+    prev_tv = tot_val - tot_chg
+    chg_pct = (tot_chg / prev_tv * 100.0) if prev_tv > 0 else 0.0
+    c_sgn = "−" if tot_chg < 0 else "+"
+    c_cls = "down" if tot_chg < 0 else "up"
+    content = re.sub(r'<div class="kv(?: up| down)?" id="kChg">[^<]*</div><div class="ks" id="kChgS">[^<]*</div>',
+                     f'<div class="kv {c_cls}" id="kChg">{c_sgn}${abs(tot_chg):,.2f}</div><div class="ks" id="kChgS">{c_sgn}{abs(chg_pct):.2f}% · {nl} vs {pl}</div>',
                      content, count=1)
-    content = re.sub(r"· [A-Z][a-z]+ \d+ vs [A-Z][a-z]+ \d+", f"· {nl} vs {pl}", content)
+    yld = tot_div / tot_val * 100.0
+    content = re.sub(r'<div class="kv acc" id="kDiv">[^<]*</div><div class="ks" id="kDivS">[^<]*</div>',
+                     f'<div class="kv acc" id="kDiv">${tot_div:,.2f}</div><div class="ks" id="kDivS">{yld:.2f}% yield · ${tot_div/12:,.2f}/mo avg</div>',
+                     content, count=1)
+    bl_er = tot_fee / tot_val * 100.0
+    content = re.sub(r'<div class="kv" id="kEr">[^<]*</div><div class="ks" id="kErS">[^<]*</div>',
+                     f'<div class="kv" id="kEr">{bl_er:.3f}%</div><div class="ks" id="kErS">${tot_fee:,.2f}/yr fee drag</div>',
+                     content, count=1)
 
     validate_html_scripts(content, "index.html")
     with open(path, "w", encoding="utf-8") as f:
