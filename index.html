@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Portfolio Hub · FZROX · VT · FZILX · QNDX</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23081c24'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+:root {
+ color-scheme: light;
+ --bg: #f3f6f8;
+ --panel: #ffffff;
+ --panel2: #e9eff4;
+ --ink: #0c1821;
+ --muted: #516373;
+ --line: #d4dfe8;
+ --acc: #059669;
+ --up: #067647;
+ --down: #c42d2d;
+ --navbg: #081c24;
+ --navink: #f0f7fa;
+ --fzrox: #059669;
+ --vt: #2563eb;
+ --fzilx: #7c3aed;
+ --qndx: #0284c7;
+}
+@media (prefers-color-scheme: dark) {
+ :root:not([data-theme=light]) {
+  color-scheme: dark;
+  --bg: #071117;
+  --panel: #0e1c24;
+  --panel2: #152833;
+  --ink: #ecf4f8;
+  --muted: #93aab9;
+  --line: #213847;
+  --acc: #34d399;
+  --up: #4ade80;
+  --down: #ff8080;
+  --navbg: #040b0f;
+ }
+}
+:root[data-theme=dark] {
+ color-scheme: dark;
+ --bg: #071117;
+ --panel: #0e1c24;
+ --panel2: #152833;
+ --ink: #ecf4f8;
+ --muted: #93aab9;
+ --line: #213847;
+ --acc: #34d399;
+ --up: #4ade80;
+ --down: #ff8080;
+ --navbg: #040b0f;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+.shell { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { position: sticky; top: 0; z-index: 40; background: var(--navbg); color: var(--navink); border-bottom: 1px solid rgba(255,255,255,.12); }
+.topbar-in { max-width: 1320px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+.brand .dot { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
+.navtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.navtabs::-webkit-scrollbar { display: none; }
+.ntab { flex: none; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #d5e6ef; border-radius: 999px; min-height: 36px; padding: 0 13px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, border-color .15s; }
+.ntab:hover { background: rgba(255,255,255,.14); }
+.ntab[aria-selected=true] { background: #ffffff; color: #081c24; border-color: #ffffff; }
+.ntab .tag { font-size: 11px; font-weight: 700; opacity: .8; font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.hbtn { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; border-radius: 999px; min-height: 34px; padding: 0 12px; font-size: 12px; font-weight: 700; }
+.hbtn:hover { background: rgba(255,255,255,.18); }
+
+.view-hub { max-width: 1240px; width: 100%; margin: 0 auto; padding: 20px 16px 48px; }
+.view-frame { flex: 1; display: flex; flex-direction: column; width: 100%; }
+.view-frame iframe { width: 100%; flex: 1; min-height: calc(100vh - 60px); border: 0; background: var(--bg); }
+
+.hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.hero-head h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); line-height: 1.1; letter-spacing: -.02em; }
+.hero-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 700; font-size: 13px; min-height: 38px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.btn:hover { background: var(--panel2); }
+.btn.pri { background: var(--acc); color: #fff; border-color: var(--acc); }
+.btn.pri:hover { filter: brightness(1.06); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.kpi .lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kpi .val { font-size: clamp(22px, 3.6vw, 30px); font-weight: 800; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi .sub { font-size: 13px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.acc { color: var(--acc); }
+
+.alloc-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
+.alloc-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--panel2); margin-top: 8px; }
+.alloc-seg { height: 100%; transition: width .2s ease; }
+.alloc-leg { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; font-size: 13px; }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.leg-sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+.grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+@media (max-width: 820px) { .grid4 { grid-template-columns: minmax(0, 1fr); } }
+.fcard { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid var(--c); }
+.fhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ftk { font-size: 20px; font-weight: 800; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 8px; }
+.ffee { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--panel2); color: var(--muted); }
+.fname { font-size: 13px; color: var(--muted); }
+.fpx { text-align: right; font-variant-numeric: tabular-nums; }
+.fpx b { display: block; font-size: 18px; font-weight: 800; }
+.fpx small { font-size: 12px; font-weight: 700; }
+
+.finputs { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr); gap: 8px; }
+@media (max-width: 520px) { .finputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .finputs .fpx-in { grid-column: 1 / -1; } }
+.fld label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.fld input { width: 100%; border: 1.5px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 40px; }
+.fld input:focus { outline: none; border-color: var(--c); background: var(--panel); }
+.fld input.bad { border-color: var(--down); }
+
+.fchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.presets { display: flex; gap: 5px; flex-wrap: wrap; }
+.pbtn { border: 1px solid var(--line); background: var(--panel2); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; min-height: 28px; }
+.pbtn:hover { border-color: var(--c); }
+.fstats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 13px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.fstats b { color: var(--ink); }
+.factions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 2px; }
+.openbtn { border: 0; background: var(--c); color: #fff; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 10px; min-height: 36px; }
+.openbtn:hover { filter: brightness(1.08); }
+.dlbtn { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
+.dlbtn:hover { background: var(--panel2); color: var(--ink); }
+
+.overlap-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.overlap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.overlap-head h2 { margin: 0; font-size: 19px; }
+.overlap-head span { font-size: 13px; color: var(--muted); }
+.otable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.otable th, .otable td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.otable th:first-child, .otable td:first-child, .otable th:nth-child(2), .otable td:nth-child(2) { text-align: left; }
+.otable th { font-size: 12px; color: var(--muted); font-weight: 700; }
+.otk { font-weight: 800; }
+.onm { color: var(--muted); font-size: 12px; display: block; }
+.fbadge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--panel2); color: var(--ink); margin-right: 4px; }
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.status-msg { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="topbar">
+  <div class="topbar-in">
+   <div class="brand"><span class="dot"></span><span>Pocket Portfolio Hub</span></div>
+   <nav class="navtabs" role="tablist" aria-label="Pocket apps">
+    <button type="button" class="ntab" role="tab" data-view="hub" aria-selected="true">All 4 Portfolio</button>
+    <button type="button" class="ntab" role="tab" data-view="FZROX" aria-selected="false">FZROX <span class="tag" id="nt-FZROX">$25.57</span></button>
+    <button type="button" class="ntab" role="tab" data-view="VT" aria-selected="false">VT <span class="tag" id="nt-VT">$150.06</span></button>
+    <button type="button" class="ntab" role="tab" data-view="FZILX" aria-selected="false">FZILX <span class="tag" id="nt-FZILX">$15.44</span></button>
+    <button type="button" class="ntab" role="tab" data-view="QNDX" aria-selected="false">QNDX <span class="tag" id="nt-QNDX">$22.86</span></button>
+   </nav>
+   <div class="actions">
+    <button type="button" class="hbtn" id="themeBtn">Theme: Auto</button>
+   </div>
+  </div>
+ </header>
+
+ <main id="hubView" class="view-hub">
+  <div class="hero-head">
+   <div>
+    <h1>Your 4-Fund Interactive Portfolio</h1>
+    <p id="asofTxt">Dec 29, 2026 settled closes · Enter dollar balances or share counts below — changes sync live into each fund's full Pocket app.</p>
+   </div>
+   <div class="hero-btns">
+    <button type="button" class="btn pri" id="refreshAllBtn">↻ Refresh all 4 closes</button>
+    <button type="button" class="btn" id="resetBtn">Reset to $10K each</button>
+    <span class="status-msg" id="syncStatus" role="status" aria-live="polite"></span>
+   </div>
+  </div>
+
+  <section class="kpis" aria-label="Combined portfolio totals">
+   <div class="kpi"><div class="lbl">Total Portfolio</div><div class="val" id="totVal">$40,000.00</div><div class="sub" id="totFunds">4 active funds</div></div>
+   <div class="kpi"><div class="lbl">Combined Day's Change</div><div class="val down" id="totChg">−$127.21</div><div class="sub" id="totChgPct">−0.32% · Dec 29 vs Dec 28</div></div>
+   <div class="kpi"><div class="lbl">Est. Annual Dividends</div><div class="val acc" id="totDiv">$563.38</div><div class="sub" id="totYld">1.41% blended yield · $46.95/mo avg</div></div>
+   <div class="kpi"><div class="lbl">Blended Expense Ratio</div><div class="val" id="totEr">0.04%</div><div class="sub" id="totFee">$16.00/yr total fee drag</div></div>
+  </section>
+
+  <section class="alloc-card" aria-label="Portfolio allocation">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+    <strong style="font-size:14px">Combined Allocation Mix</strong>
+    <span class="status-msg" id="allocHint">Click any fund below to open its full searchable holdings calculator</span>
+   </div>
+   <div class="alloc-bar" id="allocBar"></div>
+   <div class="alloc-leg" id="allocLeg"></div>
+  </section>
+
+  <section class="grid4" id="fundCards" aria-label="Individual fund inputs"></section>
+
+  <section class="overlap-card" aria-label="Combined top underlying stocks">
+   <div class="overlap-head">
+    <h2>Combined Top Underlying Stock Exposure</h2>
+    <span>Aggregated across your exact dollar balances in FZROX, VT, FZILX &amp; QNDX (top 25 per fund)</span>
+   </div>
+   <div class="scroll-x">
+    <table class="otable">
+     <thead>
+      <tr><th>#</th><th>Company</th><th>Your Combined Stake</th><th>% of Portfolio</th><th>Held Via</th></tr>
+     </thead>
+     <tbody id="overlapBody"></tbody>
+    </table>
+   </div>
+  </section>
+ </main>
+
+ <div id="frameView" class="view-frame" hidden>
+  <iframe id="appFrame" title="Selected Pocket App"></iframe>
+ </div>
+</div>
+
+<script>
+{
+const IS_HTTP = location.protocol === 'http:' || location.protocol === 'https:';
+const HUB_KEY = 'pocket-hub:v1';
+
+const FUNDS = [
+ {
+  id: 'FZROX', name: 'Fidelity ZERO Total Market Index Fund', file: 'FZROX_Pocket.html',
+  key: 'fzrox-pocket:v1', color: 'var(--fzrox)', er: 0.00, holdings: '2,580 holdings (U.S. total market)',
+  price: 25.57, prev: 25.66, date: '2026-12-29', prevDate: '2026-12-28', dps: 0.299195,
+  driveUrl: 'https://drive.google.com/file/d/1m_udvh_2aVqyWbgX3a5fc15kd-luiVLO/view'
+ },
+ {
+  id: 'VT', name: 'Vanguard Total World Stock ETF', file: 'VT_Pocket.html',
+  key: 'vt-pocket:v1', color: 'var(--vt)', er: 0.06, holdings: '9,996 global stocks (49 countries)',
+  price: 150.06, prev: 150.49, date: '2026-12-29', prevDate: '2026-12-28', dps: 2.462500,
+  driveUrl: 'https://drive.google.com/file/d/1znUBYKoVTU4bsy7WRlc480nDA0weKcOj/view'
+ },
+ {
+  id: 'FZILX', name: 'Fidelity ZERO International Index Fund', file: 'FZILX_Pocket.html',
+  key: 'fzilx-pocket:v1', color: 'var(--fzilx)', er: 0.00, holdings: '2,149 ex-U.S. holdings (47 countries)',
+  price: 15.44, prev: 15.45, date: '2026-12-29', prevDate: '2026-12-28', dps: 0.357000,
+  driveUrl: 'https://drive.google.com/file/d/1SWZ8D1NYD7fel7JbM9w-cpKSEMGaA3iu/view'
+ },
+ {
+  id: 'QNDX', name: 'SPDR Portfolio Nasdaq 100 ETF', file: 'QNDX_Pocket_v2.html',
+  key: 'qndx-pocket:v1', color: 'var(--qndx)', er: 0.10, holdings: '101 Nasdaq-100 stocks',
+  price: 22.86, prev: 22.99, date: '2026-12-29', prevDate: '2026-12-28', dps: 0.116706,
+  driveUrl: 'https://drive.google.com/file/d/12ZCLhPhZ6tLaIqfQh7rYrxE1bLvppxKF/view'
+ }
+];
+
+const TOP25 = {"FZROX":[["AAPL","Apple Inc",7.0199],["MSFT","Microsoft Corp",4.8036],["NVDA","NVIDIA Corp",4.7494],["AMZN","Amazon.com Inc",3.7671],["AVGO","Broadcom Inc",2.6522],["GOOGL","Alphabet Inc Class A",2.3495],["META","Meta Platforms Inc Class A",2.2304],["GOOG","Alphabet Inc Class C",1.8734],["BRK.B","Berkshire Hathaway Inc Class B",1.5412],["TSLA","Tesla Inc",1.5169],["LLY","Eli Lilly & Co",1.5135],["JPM","JPMorgan Chase & Co",1.1585],["MU","Micron Technology Inc",1.1269],["AMD","Advanced Micro Devices Inc",1.0906],["V","Visa Inc Class A",1.0666],["XOM","ExxonMobil Holdings Corp",0.9378],["JNJ","Johnson & Johnson",0.877],["WMT","Walmart Inc",0.7778],["MA","Mastercard Inc Class A",0.7737],["CSCO","Cisco Systems Inc",0.745],["ABBV","AbbVie Inc",0.7303],["PLTR","Palantir Technologies Inc Class A",0.6721],["COST","Costco Wholesale Corp",0.6563],["CVX","Chevron Corp",0.5954],["PANW","Palo Alto Networks Inc",0.5796]],"VT":[["AAPL","Apple Inc",4.3104],["NVDA","NVIDIA Corp",4.1299],["MSFT","Microsoft Corp",3.3543],["AMZN","Amazon.com Inc",2.017],["2330.TW","Taiwan Semiconductor Manufacturing Co Ltd",1.5001],["GOOGL","Alphabet Inc",1.4385],["AVGO","Broadcom Inc",1.3124],["META","Meta Platforms Inc",1.1695],["GOOG","Alphabet Inc",1.116],["TSLA","Tesla Inc",1.0104],["LLY","Eli Lilly & Co",0.9789],["MU","Micron Technology Inc",0.8629],["JPM","JPMorgan Chase & Co",0.7786],["BRK.B","Berkshire Hathaway Inc",0.7734],["AMD","Advanced Micro Devices Inc",0.7103],["XOM","ExxonMobil Holdings Corp",0.6656],["005930.KS","Samsung Electronics Co Ltd",0.6534],["V","Visa Inc",0.6051],["JNJ","Johnson & Johnson",0.5685],["ASML.AS","ASML Holding NV",0.5256],["000660.KS","SK hynix Inc",0.5052],["WMT","Walmart Inc",0.4684],["ABBV","AbbVie Inc",0.4512],["MA","Mastercard Inc",0.4448],["COST","Costco Wholesale Corp",0.3877]],"FZILX":[["2330.TW","Taiwan Semiconductor Manufacturing Co Ltd",4.2073],["005930.KS","Samsung Electronics Co Ltd",1.6148],["CF.TAXMM","Fidelity Cash Central Fund",1.4478],["ASML.AS","ASML Holding NV",1.437],["000660.KS","SK hynix Inc",1.3117],["ROP.SW","Roche Holding AG",0.8915],["SHEL.L","Shell PLC",0.77],["0700.HK","Tencent Holdings Ltd",0.7493],["NOVN.SW","Novartis AG",0.7436],["AZN.L","AstraZeneca PLC",0.7369],["HSBA.L","HSBC Holdings PLC",0.7156],["7203.T","Toyota Motor Corp",0.709],["NESN.SW","Nestle SA",0.6933],["RY.TO","Royal Bank of Canada",0.6842],["8306.T","Mitsubishi UFJ Financial Group Inc",0.6093],["SHOP","Shopify Inc",0.577],["SAP.DE","SAP SE",0.5593],["9988.HK","Alibaba Group Holding Ltd",0.5573],["SIE.DE","Siemens AG",0.5454],["ALV.DE","Allianz SE",0.529],["BHP.AX","BHP Group Ltd",0.5188],["TD","Toronto-Dominion Bank",0.4859],["2454.TW","MediaTek Inc",0.4788],["CBA.AX","Commonwealth Bank Australia",0.4771],["TTE.PA","TotalEnergies SE",0.4629]],"QNDX":[["AAPL","Apple Inc",7.5609],["MSFT","Microsoft Corp",5.1986],["NVDA","NVIDIA Corp",5.1146],["AMZN","Amazon.com Inc",4.4898],["AVGO","Broadcom Inc",4.2989],["META","Meta Platforms Inc",3.6234],["SPCX","Space Exploration Technologies Corp",3.5545],["AMD","Advanced Micro Devices Inc",3.4565],["TSLA","Tesla Inc",3.4363],["MU","Micron Technology Inc",3.2742],["WMT","Walmart Inc",3.0426],["ANT","Anthropic, PBC",2.8526],["GOOGL","Alphabet Inc",2.5456],["GOOG","Alphabet Inc",2.3778],["CSCO","Cisco Systems Inc",2.3357],["PLTR","Palantir Technologies Inc",2.1053],["COST","Costco Wholesale Corp",2.0478],["PANW","Palo Alto Networks Inc",1.827],["INTC","Intel Corp",1.3436],["CRWD","CrowdStrike Holdings Inc",1.192],["TXN","Texas Instruments Inc",1.1678],["NFLX","Netflix Inc",1.1336],["AMGN","Amgen Inc",1.1308],["AMAT","Applied Materials Inc",1.0399],["LIN","Linde plc",1.0286]]};
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = (x, d) => x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const usd = x => (x < 0 ? '−$' : '$') + nf(Math.abs(x), 2);
+const usdS = x => (x > 0 ? '+' : x < 0 ? '−' : '') + '$' + nf(Math.abs(x), 2);
+const sgn = x => (x > 0 ? '+' : x < 0 ? '−' : '');
+
+function parseNum(raw) {
+ const c = String(raw).trim().replace(/[$,\s]/g, '');
+ if (!c) return null;
+ const m = c.match(/^(\d+(?:\.\d*)?|\.\d+)([kmb])?$/i);
+ if (!m) return NaN;
+ const mult = !m[2] ? 1 : m[2].toLowerCase() === 'k' ? 1e3 : m[2].toLowerCase() === 'm' ? 1e6 : 1e9;
+ const v = Number(m[1]) * mult;
+ return isFinite(v) && v <= 1e15 ? v : NaN;
+}
+
+const state = {
+ view: 'hub',
+ theme: 'auto',
+ items: {}
+};
+
+for (const f of FUNDS) {
+ state.items[f.id] = { value: 10000, shares: 10000 / f.price, price: f.price, prev: f.prev, lock: 'value', date: f.date };
+}
+
+function loadState() {
+ // Pull from individual fund localStorage keys first so changes made inside each Pocket app reflect in Hub
+ for (const f of FUNDS) {
+  try {
+   const raw = JSON.parse(localStorage.getItem(f.key) || 'null');
+   if (raw && typeof raw === 'object') {
+    const it = state.items[f.id];
+    if (raw.lock === 'shares' || raw.lock === 'value') it.lock = raw.lock;
+    if (typeof raw.value === 'number' && isFinite(raw.value) && raw.value >= 0) it.value = raw.value;
+    if (typeof raw.shares === 'number' && isFinite(raw.shares) && raw.shares >= 0) it.shares = raw.shares;
+    if (raw.typed && typeof raw.typed.price === 'number' && raw.typed.price > 0) it.price = raw.typed.price;
+    if (it.lock === 'value') it.shares = it.value / it.price;
+    else it.value = it.shares * it.price;
+   }
+  } catch (e) {}
+ }
+ try {
+  const h = JSON.parse(localStorage.getItem(HUB_KEY) || 'null');
+  if (h && ['auto', 'light', 'dark'].includes(h.theme)) state.theme = h.theme;
+ } catch (e) {}
+ // Optional URL params: ?fzrox=50000&vt=25000&fzilx=15000&qndx=10000
+ try {
+  const qs = new URLSearchParams(location.search);
+  for (const f of FUNDS) {
+   const qv = qs.get(f.id.toLowerCase());
+   if (qv !== null) {
+    const x = parseNum(qv);
+    if (x !== null && !isNaN(x) && x >= 0) {
+     state.items[f.id].lock = 'value';
+     state.items[f.id].value = x;
+     state.items[f.id].shares = x / state.items[f.id].price;
+    }
+   }
+  }
+ } catch (e) {}
+}
+
+function saveFundToStorage(f) {
+ const it = state.items[f.id];
+ try {
+  const cur = JSON.parse(localStorage.getItem(f.key) || '{}') || {};
+  cur.value = it.value;
+  cur.shares = it.shares;
+  cur.lock = it.lock;
+  cur.theme = state.theme;
+  if (Math.abs(it.price - f.price) >= 0.005) cur.typed = { price: it.price, after: it.date };
+  else cur.typed = null;
+  localStorage.setItem(f.key, JSON.stringify(cur));
+ } catch (e) {}
+ try { localStorage.setItem(HUB_KEY, JSON.stringify({ theme: state.theme })); } catch (e) {}
+}
+
+function applyTheme() {
+ const root = document.documentElement;
+ if (state.theme === 'light' || state.theme === 'dark') root.dataset.theme = state.theme;
+ else if (root.classList.contains('dark')) root.dataset.theme = 'dark';
+ else if (root.classList.contains('light')) root.dataset.theme = 'light';
+ else delete root.dataset.theme;
+ $('#themeBtn').textContent = state.theme === 'dark' ? 'Theme: Dark' : state.theme === 'light' ? 'Theme: Light' : 'Theme: Auto';
+}
+window.addEventListener('themechange', applyTheme);
+
+function buildCards() {
+ $('#fundCards').innerHTML = FUNDS.map(f => `
+  <article class="fcard" style="--c:${f.color}" data-fund="${f.id}">
+   <div class="fhead">
+    <div>
+     <div class="ftk">${f.id} <span class="ffee">${f.er.toFixed(2)}% ER</span></div>
+     <div class="fname">${esc(f.name)}</div>
+    </div>
+    <div class="fpx">
+     <b id="pxLbl-${f.id}">${usd(f.price)}</b>
+     <small id="chgLbl-${f.id}"></small>
+    </div>
+   </div>
+   <div class="finputs">
+    <div class="fld">
+     <label for="val-${f.id}">Your $ balance</label>
+     <input id="val-${f.id}" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="fld">
+     <label for="shs-${f.id}">${f.id} shares</label>
+     <input id="shs-${f.id}" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="fld fpx-in">
+     <label for="px-${f.id}">Price / NAV</label>
+     <input id="px-${f.id}" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+   </div>
+   <div class="fchips">
+    <div class="presets">
+     <button type="button" class="pbtn" data-set="${f.id}" data-v="0">$0</button>
+     <button type="button" class="pbtn" data-set="${f.id}" data-v="10000">$10K</button>
+     <button type="button" class="pbtn" data-set="${f.id}" data-v="25000">$25K</button>
+     <button type="button" class="pbtn" data-set="${f.id}" data-v="50000">$50K</button>
+     <button type="button" class="pbtn" data-set="${f.id}" data-v="100000">$100K</button>
+    </div>
+    <span style="font-size:12px;color:var(--muted)">${esc(f.holdings)}</span>
+   </div>
+   <div class="fstats">
+    <span>Day move: <b id="day-${f.id}">—</b></span>
+    <span>Est. dividends: <b id="div-${f.id}" class="acc">—</b></span>
+    <span>Weight: <b id="wt-${f.id}">—</b></span>
+   </div>
+   <div class="factions">
+    ${IS_HTTP
+     ? `<button type="button" class="openbtn" data-open="${f.id}">Open full ${f.id} Pocket →</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="dlbtn" href="./${encodeURIComponent(f.file)}" target="_blank" rel="noopener noreferrer">Full tab ↗</a><a class="dlbtn" href="./${encodeURIComponent(f.file)}" download="${esc(f.file)}">↓ Offline HTML</a></div>`
+     : `<a class="openbtn" style="text-decoration:none" href="${esc(f.driveUrl)}" target="_blank" rel="noopener noreferrer">Open ${f.id} on Drive ↗</a>
+        <span style="font-size:12px;color:var(--muted)">Or open ${esc(f.file)} artifact</span>`
+    }
+   </div>
+  </article>
+ `).join('');
+
+ for (const f of FUNDS) {
+  const elV = $('#val-' + f.id), elS = $('#shs-' + f.id), elP = $('#px-' + f.id);
+  elV.addEventListener('input', () => {
+   const x = parseNum(elV.value), ok = x !== null && !isNaN(x) && x >= 0;
+   elV.classList.toggle('bad', elV.value.trim() !== '' && !ok);
+   if (ok) {
+    const it = state.items[f.id];
+    it.lock = 'value'; it.value = x; it.shares = it.price > 0 ? x / it.price : 0;
+    saveFundToStorage(f); renderHub();
+   }
+  });
+  elS.addEventListener('input', () => {
+   const x = parseNum(elS.value), ok = x !== null && !isNaN(x) && x >= 0;
+   elS.classList.toggle('bad', elS.value.trim() !== '' && !ok);
+   if (ok) {
+    const it = state.items[f.id];
+    it.lock = 'shares'; it.shares = x; it.value = x * it.price;
+    saveFundToStorage(f); renderHub();
+   }
+  });
+  elP.addEventListener('input', () => {
+   const x = parseNum(elP.value), ok = x !== null && !isNaN(x) && x > 0 && x < 1e6;
+   elP.classList.toggle('bad', elP.value.trim() !== '' && !ok);
+   if (ok) {
+    const it = state.items[f.id];
+    it.price = x;
+    if (it.lock === 'value') it.shares = it.value / it.price;
+    else it.value = it.shares * it.price;
+    saveFundToStorage(f); renderHub();
+   }
+  });
+  for (const el of [elV, elS, elP]) {
+   el.addEventListener('focus', () => {
+    try { el.select(); } catch (e) {}
+    const keep = ev => ev.preventDefault();
+    el.addEventListener('mouseup', keep, {once: true});
+    setTimeout(() => el.removeEventListener('mouseup', keep), 300);
+   });
+   el.addEventListener('keydown', e => { if (e.key === 'Enter') el.blur(); });
+   el.addEventListener('blur', renderHub);
+  }
+ }
+
+ $('#fundCards').addEventListener('click', e => {
+  const pb = e.target.closest('[data-set]');
+  if (pb) {
+   const id = pb.dataset.set, v = Number(pb.dataset.v);
+   const f = FUNDS.find(x => x.id === id);
+   const it = state.items[id];
+   it.lock = 'value'; it.value = v; it.shares = v / it.price;
+   saveFundToStorage(f); renderHub();
+   return;
+  }
+  const ob = e.target.closest('[data-open]');
+  if (ob) switchView(ob.dataset.open);
+ });
+}
+
+function renderHub() {
+ let totVal = 0, totChg = 0, totDiv = 0, totFee = 0, activeCount = 0;
+ for (const f of FUNDS) {
+  const it = state.items[f.id];
+  const dayD = (it.price - it.prev) * it.shares;
+  const annDiv = it.shares * f.dps;
+  totVal += it.value;
+  totChg += dayD;
+  totDiv += annDiv;
+  totFee += it.value * (f.er / 100);
+  if (it.value > 0.005) activeCount++;
+ }
+
+ $('#totVal').textContent = usd(totVal);
+ $('#totFunds').textContent = `${activeCount} active fund${activeCount === 1 ? '' : 's'} · 14,826 total lines`;
+ const totChgEl = $('#totChg');
+ totChgEl.textContent = usdS(totChg);
+ totChgEl.className = 'val ' + (totChg > 0.005 ? 'up' : totChg < -0.005 ? 'down' : '');
+ const prevTot = totVal - totChg;
+ const totPct = prevTot > 0 ? (totChg / prevTot * 100) : 0;
+ $('#totChgPct').textContent = `${sgn(totPct)}${Math.abs(totPct).toFixed(2)}% · Dec 29 vs Dec 28`;
+ $('#totDiv').textContent = usd(totDiv);
+ const yld = totVal > 0 ? (totDiv / totVal * 100) : 0;
+ $('#totYld').textContent = `${yld.toFixed(2)}% blended yield · ${usd(totDiv / 12)}/mo avg`;
+ const blEr = totVal > 0 ? (totFee / totVal * 100) : 0;
+ $('#totEr').textContent = `${blEr.toFixed(3)}%`;
+ $('#totFee').textContent = `${usd(totFee)}/yr weighted fee drag`;
+
+ const segs = [], legs = [];
+ for (const f of FUNDS) {
+  const it = state.items[f.id];
+  const wt = totVal > 0 ? (it.value / totVal * 100) : 0;
+  const elV = $('#val-' + f.id), elS = $('#shs-' + f.id), elP = $('#px-' + f.id);
+  if (document.activeElement !== elV) { elV.value = nf(it.value, 2); elV.classList.remove('bad'); }
+  if (document.activeElement !== elS) { elS.value = nf(it.shares, 4); elS.classList.remove('bad'); }
+  if (document.activeElement !== elP) { elP.value = nf(it.price, 2); elP.classList.remove('bad'); }
+
+  const dPx = it.price - it.prev;
+  const dPct = it.prev > 0 ? (dPx / it.prev * 100) : 0;
+  $('#pxLbl-' + f.id).textContent = usd(it.price);
+  $('#nt-' + f.id).textContent = usd(it.price);
+  const cLbl = $('#chgLbl-' + f.id);
+  cLbl.textContent = `${usdS(dPx)} (${sgn(dPct)}${Math.abs(dPct).toFixed(2)}%)`;
+  cLbl.className = dPx >= 0 ? 'up' : 'down';
+
+  const dayD = dPx * it.shares;
+  const dayEl = $('#day-' + f.id);
+  dayEl.textContent = usdS(dayD);
+  dayEl.className = dayD > 0.005 ? 'up' : dayD < -0.005 ? 'down' : '';
+  $('#div-' + f.id).textContent = `${usd(it.shares * f.dps)}/yr`;
+  $('#wt-' + f.id).textContent = `${wt.toFixed(1)}%`;
+
+  if (wt > 0) segs.push(`<div class="alloc-seg" style="width:${wt.toFixed(3)}%;background:${f.color}" title="${f.id}: ${wt.toFixed(2)}%"></div>`);
+  legs.push(`<span class="leg-item"><span class="leg-sw" style="background:${f.color}"></span><b>${f.id}</b> ${wt.toFixed(1)}% (${usd(it.value)})</span>`);
+ }
+ $('#allocBar').innerHTML = segs.join('');
+ $('#allocLeg').innerHTML = legs.join('');
+
+ // Combined underlying stock overlap (aggregating GOOGL+GOOG cleanly per ticker)
+ const agg = new Map();
+ for (const f of FUNDS) {
+  const val = state.items[f.id].value;
+  if (!(val > 0)) continue;
+  for (const [tk, nm, wPct] of (TOP25[f.id] || [])) {
+   const key = (tk === 'GOOG' || tk === 'GOOGL') ? 'GOOGL/GOOG' : tk;
+   const label = key === 'GOOGL/GOOG' ? 'Alphabet Inc (Class A + C)' : nm;
+   const stake = val * (wPct / 100);
+   let rec = agg.get(key);
+   if (!rec) { rec = { tk: key, nm: label, stake: 0, via: new Set() }; agg.set(key, rec); }
+   rec.stake += stake;
+   rec.via.add(f.id);
+  }
+ }
+ const topAgg = [...agg.values()].sort((a, b) => b.stake - a.stake).slice(0, 15);
+ $('#overlapBody').innerHTML = topAgg.length
+  ? topAgg.map((r, i) => {
+     const pct = totVal > 0 ? (r.stake / totVal * 100) : 0;
+     const badges = [...r.via].map(fid => `<span class="fbadge">${fid}</span>`).join('');
+     return `<tr><td>${i + 1}</td><td><span class="otk">${esc(r.tk)}</span><span class="onm">${esc(r.nm)}</span></td><td><b>${usd(r.stake)}</b></td><td>${pct.toFixed(2)}%</td><td>${badges}</td></tr>`;
+    }).join('')
+  : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px">Enter a dollar balance or share count above to see your combined stock exposure.</td></tr>';
+}
+
+function switchView(v) {
+ state.view = v;
+ for (const b of document.querySelectorAll('.ntab')) {
+  b.setAttribute('aria-selected', String(b.dataset.view === v));
+ }
+ if (v === 'hub') {
+  $('#frameView').hidden = true;
+  $('#hubView').hidden = false;
+  loadState(); // Pick up any edits made inside an individual Pocket app!
+  renderHub();
+  return;
+ }
+ const f = FUNDS.find(x => x.id === v);
+ if (!f) return;
+ if (!IS_HTTP) {
+  // Standalone artifact mode: keep overview open and highlight fund card
+  switchView('hub');
+  const card = $(`[data-fund="${f.id}"]`);
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return;
+ }
+ saveFundToStorage(f);
+ const it = state.items[f.id];
+ const qp = it.lock === 'shares' ? `?shares=${encodeURIComponent(it.shares.toFixed(6))}` : `?val=${encodeURIComponent(it.value.toFixed(2))}`;
+ $('#hubView').hidden = true;
+ $('#frameView').hidden = false;
+ const fr = $('#appFrame');
+ fr.src = `./${f.file}${qp}`;
+}
+
+for (const b of document.querySelectorAll('.ntab')) {
+ b.addEventListener('click', () => switchView(b.dataset.view));
+}
+
+$('#themeBtn').addEventListener('click', () => {
+ state.theme = state.theme === 'auto' ? 'dark' : state.theme === 'dark' ? 'light' : 'auto';
+ applyTheme();
+ for (const f of FUNDS) saveFundToStorage(f);
+ if (state.view !== 'hub' && IS_HTTP) switchView(state.view);
+});
+
+$('#resetBtn').addEventListener('click', () => {
+ for (const f of FUNDS) {
+  const it = state.items[f.id];
+  it.lock = 'value'; it.value = 10000; it.price = f.price; it.shares = 10000 / f.price;
+  saveFundToStorage(f);
+ }
+ renderHub();
+});
+
+async function refreshAllPrices() {
+ const btn = $('#refreshAllBtn'), msg = $('#syncStatus');
+ btn.disabled = true; btn.textContent = 'Syncing…'; msg.textContent = '';
+ let ok = 0;
+ await Promise.all(FUNDS.map(async f => {
+  const target = `https://query1.finance.yahoo.com/v8/finance/chart/${f.id}?range=10d&interval=1d`;
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const urls = [...(isLocal ? [`/api/quote?sym=${f.id}&range=10d`] : []), target, `https://corsproxy.io/?${encodeURIComponent(target)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`, `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`];
+  for (const u of urls) {
+   try {
+    const r = await fetch(u, { cache: 'no-store' });
+    if (!r.ok) continue;
+    const d = await r.json();
+    const r0 = d && d.chart && d.chart.result && d.chart.result[0];
+    if (!r0) continue;
+    const cl = (((r0.indicators && r0.indicators.quote && r0.indicators.quote[0]) || {}).close || []).filter(x => typeof x === 'number' && isFinite(x) && x > 0);
+    const mp = r0.meta && r0.meta.regularMarketPrice;
+    const latestPx = (typeof mp === 'number' && isFinite(mp) && mp > 0) ? Number(mp.toFixed(2)) : (cl.length ? Number(cl[cl.length - 1].toFixed(2)) : null);
+    if (!latestPx) continue;
+    const prevPx = cl.length >= 2 ? Number((Math.abs(cl[cl.length - 1] - latestPx) < 0.005 ? cl[cl.length - 2] : cl[cl.length - 1]).toFixed(2)) : f.prev;
+    const it = state.items[f.id];
+    it.price = latestPx; it.prev = prevPx;
+    if (it.lock === 'value') it.shares = it.value / it.price;
+    else it.value = it.shares * it.price;
+    saveFundToStorage(f);
+    ok++;
+    break;
+   } catch (_) {}
+  }
+ }));
+ renderHub();
+ btn.disabled = false; btn.textContent = '↻ Refresh all 4 closes';
+ msg.textContent = ok ? `Refreshed ${ok}/4 latest closes.` : 'Built-in Dec 29 closes active (live feed unavailable in offline preview).';
+}
+$('#refreshAllBtn').addEventListener('click', refreshAllPrices);
+
+loadState();
+applyTheme();
+buildCards();
+renderHub();
+}
+</script>
+</body>
+</html>

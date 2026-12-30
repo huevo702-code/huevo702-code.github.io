@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06213e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QNDX Pocket">
+<meta name="description" content="A phone-friendly, offline look-through calculator for State Street SPDR Portfolio Nasdaq 100 ETF (QNDX). Explore your slice of all 101 Nasdaq-100 stocks, Dec 2026 reconstitution additions, and estimated dividends.">
+<title>QNDX Pocket</title>
+<meta name="claude:search" content="A phone-first calculator for QNDX, the State Street SPDR Portfolio Nasdaq 100 ETF. Enter dollars or shares to see your slice of all 101 stocks, with search, sector breakdown, estimated dividends, CSV export and a button that looks up the latest price. Navy header with blue accents, light and dark themes. Also called an ETF look-through or holdings explorer.">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAitSURBVFhHfVdrb5PnGX7Bfg8+koQcHDtOfIhxnNiOz4md2IlJHCdOHOfshBAaAoFJhbLSwVZaQOuGSrWVohW1rJOomLZ1XVu0U6dtbF+2Tpo0TdqXTeI3vHziD1zT/TyvE5ugfrj0xDHhuq779NyPoAyuP5EHN57KoTWVY1WVgyuqHFzmGFhS5YFFVe4nLKhyf0WVA4R5jj5CWZX9s6rsL6myjzCjyr5pVe4lFFWpd0qVvISCKnkna3gqevJPBDlcfaZETkIJb0AJr0MJV6GE1qCEVjmCK5CDy5AHljQsQu4nLHAEKpAD85D7ypD75iD7CbOQj5UgH5thkHzTkHxFSL4pSL2EAj/d+WcCuWbEdYRKcBlKjYwRElmFo56QiPbINPhmIPumIRMhI9MIvZMcnglInuP8dOfVRgE18uDSvoB6p/4yJCIMlKEMLEAJLUIJLkLpn2fkkncKMsFXrBNAbjVyb408z0/XOAlYVVnY65wrDc4XILHwlmGMVWHOnIZl5Aws7DwNS2Yb5vRLsGRegjl1EsbwEiRvAaJnspF8z3keknsckrsmILiispzvOW8Mu+SfgyFShSW3y8gNkVWWAqm3CGN0DcbIKiRPAbK/BENoEeahTVjSp2AIzkN057nreueMnJCH5MqRgGWVhZ85rw97hTk3D28zciW0BInyS3n2z0LqnYYptg5TrMocs5CTc/cE5EAJlvQWTPE1iD1j0NlSELuz+wJcY/zsye4LeL7giJxCTa6lY1qxsSqnn0ssAkRuiq4x4oaC80xAdI1DCZRgTqzDsXMHTeO70DvSnNyV42fPqCpQn7NWq8+5f4455+QlTlxHXis4IjfFKAWU7/1q13WmmeOOtZsYuPdPeF7/JQyBGYjOUY1cQ88ICVikgdNQcIZoFdbcLnf+AnLW294CE2CMrkKkAvNNQXSNQefIoLV8Bf53HsPznU+YQEN/CYqvALEnqxFrZzcJoAlHua+F3jcLc2abVb3omYLkLbJT9FB+J1mORdcE9N1jMIQWYAhWoHNmGbHSPwvv9Ufwvvk5LOmTONQcwuG2GAu3ObYMsSvDyXtG2Sl2Z0jAgiagAqm3BGvuHFoX34A1u4sjY+dxJEc4hyO5XRyh32XP4kj2DKwj22ieegUtxYuwZE6xguu98QjeNz6DMVSBOb4Ka3oL1vRJWFLraC19E5ZkFXp7ShMwCtGZJgEVmvWQfCVYMjtom78C6/AJ9ocMma/DFj/Tm7COnEJTfhfmBBGf0L7f5KDvhzbQWn4N5tgSEyF2j2gC6GLpX4TYO42W6cswheehsyWh70oziARnBsLRKARLEIftwxBaohA6UxDa4hA6EhCsAxA6UhBsSQitUQhtMRzqTBIB9F3DDDpbAqZwBc35Xeg64pqAYRIwT7ccRO80C6k5ugSxexSSm3qVQ7ANIV3exc7lW1A84xipnEdToIC+3Do86WWcuHATuZUL6EktoH98A6Hjm3AmF6BzjkBy5xiIkP7vptxp6DpilH+IXQ0CivsCqFA84wyH7GnEi9v42Rd/xLW37+PN2/fxh7/+A+9++HO8/vaHuPr9e/joF7/DvY8/x4VrP8Qnv/4zHv7qS7QGCtDXGSFTDQKcJGBIFdh9HqhA9E6huXBQgNCWxNLZa/jg4SMM5E/g/sMvcOvux/jRTz7Fv/7zP7z63ffxyo338OrNu7h0/Q5++6e/49PfPMah1rjmfgyS53kBUZYeTUCZFgvWZs2FiwdSoO/JwuDK4epb7+PLx1/hxg8+wvKZb8OZqOCt9x4gv34JHzz4DJdv3kWhehGbL9/EN67ehj9XxWGafLUUOGsp2IauvSYgpQpsk6Ged0+iZerSwSJ0pnGYissahOxMw5Ms80Jrj0FojUGwD0E4GoHQFOYFST8fjbDCE7UC1DuGoevQinB8B7r2CPtOdCRJQEmlSUej1TJ8Cm3z34JliNpoC5ZUFabIIpryZ9E8cR7WsbMwjZ3lbZXeRHP+3N7Pey1Xa7vaqcFCbTh3GaZIBXpbjMKvCaAdjtYoGq/uCVhHdnB07goM4SW0FC8hcOdvCNz9Ci3Tl9B0/Dxcr/0UwR//G+EH/0XHynU0jZ2BJbXBZwfDBqxD67AQUlVYhqowx5dxtPgyzIll6Cn/jhSHPUECZmih3FujRFceluEt2Hfehf+dv8C2eYtfqZ0UyjQLpTE0D2vmFBT/FAx906zH2XCxp6DvTELXmYDOFuegcDtSMIXnuHNHUgP9+xgJmFb5Lkdr1BR0jlF0bt2G73u/Z7P9cHuSNhe+UNAS4R6H2DXChQTLMAbnWJ1IPSN0ufD+pgJjRTbMBJlji1B689B3xjm5PQHRnoRoIwG0OlP46+5z2mQMA2WYItSS1A11m4x2n1NVE7kxOMunJREfIE/AGJ6FKTS7756Rx/lpi5KAYp0AbYejhcI9DnNynV0qYg9dodoSod3lNEiI3DhQ4hVdT+5IQW9PwhiahSkyz52T4xo5fSZ0RFSBPRpobz+wvebZ/W6KrbAik3snmWs2I/hNtidA7xjic98xBL09AcmVZWE3hkoaORHXk8c4mAB6sbB97sXbq+jMwtA3w65UutOp8FgEHEMwBIpQAlMszxQBxZeHabAMc3yJ55zCXnNec02/s0WZAH3HIAkoqOzF8vzeXsu7i49Rck0VT9epJb7CHJpii+yzKbrAPw/OQzk2wXLdWHB1zoncFmGnvj1MAibp7XbAeX3B1dYofoEMs2qn+S57xyF7qUizvOjs1I6J/VarJ685Z+SD0Nsi9QJok/16cr7FaK2mCWHTjE007eyiAfMC8gbngxR66OlsD6mC5Dn+rCEC9GKpC//zItgisdfvjW3HxWgiGnKvFR2FnZzvRSD4TKAnsuQ5/pQeivRUotcKQ09Wpb2doXtEpQWSViiOYZWWCbpOOVIqzXUGe0KlCUdDhvqcKp1ABUchJ9canurbBp78H9QbAoIMWG/+AAAAAElFTkSuQmCC">
+<style>
+:root{
+ color-scheme:light;
+ --band:#06213e;
+ --bg:#f1f5f9;
+ --panel:#ffffff;
+ --panel2:#e8eef6;
+ --ink:#0b172a;
+ --muted:#516079;
+ --line:#d8e1ee;
+ --acc:#0077b6;
+ --newbg:#dcfce7;
+ --newink:#14532d;
+ --sel:#06213e;
+ --fill:#0284c7;
+ --up:#067647;
+ --down:#c42d2d;
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme=light]){
+  color-scheme:dark;
+  --bg:#06101f;
+  --panel:#0d1c33;
+  --panel2:#142847;
+  --ink:#eaf0fa;
+  --muted:#9bb0ce;
+  --line:#21385c;
+  --acc:#38bdf8;
+  --newbg:#064e3b;
+  --newink:#6ee7b7;
+  --sel:#0284c7;
+  --fill:#38bdf8;
+  --up:#34d399;
+  --down:#ff8080;
+ }
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --bg:#06101f;
+ --panel:#0d1c33;
+ --panel2:#142847;
+ --ink:#eaf0fa;
+ --muted:#9bb0ce;
+ --line:#21385c;
+ --acc:#38bdf8;
+ --newbg:#064e3b;
+ --newink:#6ee7b7;
+ --sel:#0284c7;
+ --fill:#38bdf8;
+ --up:#34d399;
+ --down:#ff8080;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-0.02em}
+button,input,select{font:inherit;-webkit-tap-highlight-color:transparent}
+button,select,a{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.noscript-tip{background:#fff3cd;color:#4d3800;border-bottom:2px solid #e6b800;padding:14px max(16px,env(safe-area-inset-left,0px));font-size:14px;line-height:1.45}
+.noscript-tip strong{display:block;font-size:15px;margin-bottom:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:linear-gradient(135deg,#06213e 0%,#0a335c 100%);color:#fff;padding:max(20px,calc(env(safe-area-inset-top,0px) + 12px)) 0 24px}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800}
+.top-actions{display:flex;gap:8px;flex:none;padding-top:2px}
+.hdrbtn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;min-height:40px;padding:0 13px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hdrbtn:hover{background:rgba(255,255,255,.18)}
+.sub{margin:6px 0 0;color:#c7daf0;max-width:64ch}
+.quote{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-weight:700}
+.quote .q1{font-size:20px;font-weight:800}
+.quote .src{color:#c7daf0;font-weight:500}
+.quote .up{color:#6ee7b7}.quote .down{color:#fca5a5}
+.up{color:var(--up)}.down{color:var(--down)}
+.tgrid{display:grid;gap:12px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.card{background:var(--panel);color:var(--ink);border-radius:16px;padding:16px}
+.lockrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl{font-size:14px;color:var(--muted);font-weight:600}
+.seg{display:inline-flex;background:var(--panel2);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:14px;min-height:38px;padding:0 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sel);color:#fff}
+.money{display:flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px;padding:4px 12px;margin-top:8px}
+.money:focus-within{border-color:var(--acc)}
+.money.bad,.field input.bad{border-color:var(--down)}
+.money span{font-size:28px;font-weight:700;color:var(--muted)}
+.money input{border:0;outline:0;background:transparent;color:var(--ink);font-size:clamp(30px,7vw,42px);line-height:1.15;font-weight:800;width:100%;padding:2px 0;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.field label{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.field input,.field select,.search input{width:100%;font-size:16px;font-weight:600;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px}
+.status{font-size:13px;color:var(--muted);margin:8px 0 0}
+.status a{color:var(--acc)}
+.linkbtn{padding:6px 0!important;border:0;background:none;color:var(--acc);font-weight:700;font-size:13px;padding:0;min-height:0;cursor:pointer;text-decoration:underline}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+.live a{color:var(--acc);font-weight:700;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+.toggle.sm{font-size:14px;font-weight:600;color:var(--muted)}
+.msg{font-size:14px;margin:6px 0 0;color:var(--muted)}
+.msg.warn{color:var(--down)}
+.snav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);color:var(--ink);border-radius:16px;padding:14px 14px 12px}
+.kpi h2{margin:0;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.kpi .v{font-size:clamp(24px,4.6vw,32px);line-height:1.1;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi.res .v{color:var(--acc)}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex}
+.tabs button{flex:1 1 0;border:0;background:none;color:var(--muted);font-size:17px;font-weight:700;min-height:52px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+main{padding:18px 0 36px}
+.head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.head h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.head p{margin:0;color:var(--muted);font-size:14px}
+.note{font-size:14px;color:var(--muted);max-width:78ch;margin:8px 0 0}
+.controls{display:grid;gap:10px;margin-top:12px}
+.search{position:relative;display:flex;align-items:center}
+.search input{padding-right:42px;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.qclear{position:absolute;right:8px;border:0;background:var(--panel);color:var(--ink);width:30px;height:30px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.top-actions{flex-direction:column;align-items:flex-end}}
+@media(max-width:640px){.selects{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.selects .sortf{grid-column:1/-1}}
+.trow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.toggle input{width:22px;height:22px;accent-color:var(--acc)}
+.count{font-size:14px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:36px;padding:0 6px 0 12px;font-size:14px;font-weight:700;margin-right:6px}
+.pill button{border:0;background:var(--panel2);color:var(--ink);border-radius:999px;width:34px;height:34px;cursor:pointer}
+.lhead,.row{display:grid;grid-template-columns:3em minmax(0,1fr) 8.2em 7.6em 8.2em;gap:4px 14px;align-items:center}
+.lhead{font-size:13px;font-weight:700;color:var(--muted);padding:10px 4px;border-bottom:1px solid var(--line);margin-top:10px}
+.lhead span:nth-child(n+3){text-align:right}
+.row{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 4px;cursor:pointer}
+.row:hover{background:var(--panel2)}
+.rk{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.tk{font-size:16px;font-weight:800}
+.plus{font-size:13px;color:var(--muted);font-weight:700}
+.cc{display:inline-block;font-size:11px;line-height:1;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:3px 5px;margin-left:6px;color:var(--muted);vertical-align:2px}
+.newb{display:inline-block;font-size:10px;line-height:1;font-weight:800;letter-spacing:.03em;background:var(--newbg);color:var(--newink);border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:2px}
+.nm{display:block;font-weight:600}
+.meta{display:block;font-size:13px;color:var(--muted)}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.num small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.num i{display:none;font-style:normal}
+.dv{color:var(--acc)}
+.dv.na,.dv.zero{color:var(--muted);font-weight:600}
+@media(max-width:720px){
+ .lhead{display:none}
+ .row{grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"rk who who who" ". usd sh dv";gap:6px 10px}
+ .rk{grid-area:rk;align-self:start;padding-top:2px}.who{grid-area:who}.usd{grid-area:usd}.sh{grid-area:sh}.dv{grid-area:dv}
+ .num{text-align:left;align-self:start}
+ .num i{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+}
+.pager{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pager-btns{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer}
+.btn.pri{background:var(--sel);color:#fff;border-color:var(--sel)}
+.btn:disabled{opacity:.45;cursor:default}
+.track{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--fill);width:0}
+.empty{padding:28px 4px;color:var(--muted)}
+.sec{margin-top:26px}
+.sec h3{margin:0 0 10px;font-size:20px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:6px 4px;border-radius:10px}
+button.bar{cursor:pointer}button.bar:hover{background:var(--panel2)}
+.bar b{font-weight:700;overflow-wrap:anywhere}.bar b small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.bar .val small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.bar .track{height:14px}
+.bar.acc .track i{background:var(--acc)}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 6.5em;grid-template-areas:"b val" "t t"}.bar b{grid-area:b}.bar .val{grid-area:val}.bar .track{grid-area:t}}
+.cols{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .sec{margin-top:0}}
+.hero{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.bigv{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.bigv.ink{color:var(--ink);font-size:clamp(32px,6vw,44px)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box p{margin:6px 0 0}
+.qbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;height:190px;margin-top:12px}
+.qb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.qb .col{background:var(--acc);border-radius:8px 8px 0 0;min-height:4px}
+.qb b{font-variant-numeric:tabular-nums;font-size:15px}.qb span{font-size:13px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:700;font-size:13px}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,9,24,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overscroll-behavior:contain}
+.sbox{background:var(--panel);color:var(--ink);width:min(760px,100%);max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+@media(min-width:780px){.sheet{align-items:center}.sbox{border-radius:20px;padding-bottom:22px}}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{border:0;background:var(--panel2);color:var(--ink);width:44px;height:44px;border-radius:999px;font-size:18px;cursor:pointer;flex:none}
+.sbox h2{margin:6px 0 2px;font-size:clamp(24px,5vw,32px);line-height:1.1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.facts .res{grid-column:1/-1}}
+.facts div{background:var(--panel2);border-radius:12px;padding:10px 12px}
+.facts span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.facts b{display:block;font-size:22px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.facts small{display:block;font-size:12px;color:var(--muted)}
+.facts .res b{color:var(--acc)}
+.sbox h3{margin:16px 0 4px;font-size:17px}
+.sbox p{margin:4px 0}
+.sbox ol{margin:8px 0 12px;padding-left:22px}
+.sbox li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:18px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+footer p{margin:6px 0;max-width:90ch}
+footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .2s}}
+</style>
+</head>
+<body>
+<noscript>
+ <div class="noscript-tip">
+  <strong>This is a preview, so the calculator is off</strong>
+  File previews in iPhone Files, Mail and Google Drive don't run the page's code. Open the hosted QNDX Pocket page in Claude, or open this file in a browser on a computer.
+ </div>
+</noscript>
+
+<header class="top">
+ <div class="wrap">
+  <div class="top-bar">
+   <div>
+    <h1>QNDX Pocket</h1>
+    <p class="sub">Your slice of every stock and dividend in State Street SPDR Portfolio Nasdaq 100 ETF.</p>
+   </div>
+   <div class="top-actions">
+    <button type="button" class="hdrbtn" id="iosBtn" title="How to use this page">How to use</button>
+    <button type="button" class="hdrbtn" id="themeBtn" aria-label="Toggle color theme" title="Toggle light or dark theme">Theme</button>
+   </div>
+  </div>
+  <p class="quote" id="quote"><span class="q1">QNDX $22.86</span><span class="src">Dec 29 close</span><span class="down">−$0.13 (−0.56%)</span></p>
+  <div class="tgrid">
+   <section class="card" aria-label="Your QNDX balance">
+    <div class="lockrow">
+     <span class="lbl" id="balLbl">Your QNDX balance</span>
+     <div class="seg" role="group" aria-label="What stays fixed when the price changes">
+      <button type="button" id="lockV" aria-pressed="true">Lock $ value</button>
+      <button type="button" id="lockS" aria-pressed="false">Lock shares</button>
+     </div>
+    </div>
+    <div class="money" id="valBox"><span aria-hidden="true">$</span><input id="val" type="text" inputmode="decimal" autocomplete="off" aria-labelledby="balLbl" value="10,000.00"></div>
+    <div class="chips" id="presets" role="group" aria-label="Quick amounts"></div>
+    <div class="pair">
+     <div class="field"><label for="shs">QNDX shares</label><input id="shs" type="text" inputmode="decimal" autocomplete="off" value="437.4453"></div>
+     <div class="field"><label for="px">QNDX price ($)</label><input id="px" type="text" inputmode="decimal" autocomplete="off" value="22.86"></div>
+    </div>
+    <p class="status" id="pxStatus">Dec 29 close, built in.</p>
+    <div class="live">
+     <button type="button" class="btn pri" id="liveBtn">↻ Get latest price</button>
+     <a href="https://finance.yahoo.com/quote/QNDX/" target="_blank" rel="noopener noreferrer">Yahoo Finance ↗</a>
+     <label class="toggle sm" id="autoWrap" hidden><input type="checkbox" id="autoLive"> Update when I open this page</label>
+    </div>
+    <p class="msg" id="liveMsg" role="status" hidden></p>
+   </section>
+   <div class="kpis">
+    <div class="kpi"><h2>Your QNDX shares</h2><div class="v" id="kSh">437.4453</div><div class="s" id="kShS">at $22.86 a share</div></div>
+    <div class="kpi"><h2 id="kChT">Day's change</h2><div class="v down" id="kCh">−$56.87</div><div class="s" id="kChS">−0.56% · Dec 29 vs Dec 28</div></div>
+    <div class="kpi res"><h2>Est. dividends</h2><div class="v" id="kDv">$51.05</div><div class="s" id="kDvS">est. a year (0.51%) · Dec 23 paid $20.61</div></div>
+    <div class="kpi"><h2>Nasdaq-100 slice</h2><div class="v" id="kW">101 stocks</div><div class="s" id="kWS">100 companies · top 10 = 44.01%</div></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Views"><div class="wrap" role="tablist">
+ <button type="button" role="tab" id="t-holdings" aria-controls="holdings" aria-selected="true" tabindex="0">Holdings</button>
+ <button type="button" role="tab" id="t-world" aria-controls="world" aria-selected="false" tabindex="-1">Breakdown</button>
+ <button type="button" role="tab" id="t-income" aria-controls="income" aria-selected="false" tabindex="-1">Income</button>
+</div></nav>
+
+<main class="wrap">
+ <section id="holdings" role="tabpanel" aria-labelledby="t-holdings">
+  <div class="head"><h2>Inside your QNDX</h2><p>Dec 2026 post-reconstitution · 101 stocks · 0.10% expense ratio</p></div>
+  <p class="note">Includes all 101 Nasdaq-100 constituents following the Dec 21, 2026 annual reconstitution (including the 5 new additions marked <span class="newb">NEW</span>). Tap any company for your share math, market cap, and dividend breakdown.</p>
+  <div class="controls">
+   <div class="search">
+    <input id="q" type="search" placeholder="Search ticker, company or sector" aria-label="Search ticker or company" autocomplete="off">
+    <button type="button" class="qclear" id="qClear" aria-label="Clear search" hidden>✕</button>
+   </div>
+   <div class="chips" id="segs" role="group" aria-label="Show">
+    <button type="button" class="chip" data-seg="all" aria-pressed="true">All (101)</button>
+    <button type="button" class="chip" data-seg="top10" aria-pressed="false">Top 10</button>
+    <button type="button" class="chip" data-seg="top25" aria-pressed="false">Top 25</button>
+    <button type="button" class="chip" data-seg="new" aria-pressed="false">New Dec ’26 (5)</button>
+    <button type="button" class="chip" data-seg="div" aria-pressed="false">Dividend payers</button>
+    <button type="button" class="chip" data-seg="intl" aria-pressed="false">Non-US</button>
+   </div>
+   <div class="selects">
+    <div class="field"><label for="fSec">Sector</label><select id="fSec"><option value="">All sectors</option></select></div>
+    <div class="field"><label for="fSub">Sub-industry</label><select id="fSub"><option value="">All sub-industries</option></select></div>
+    <div class="field sortf"><label for="fSort">Sort</label><select id="fSort">
+     <option value="weight">Largest stake</option>
+     <option value="div">Highest dividend to you</option>
+     <option value="yield">Highest dividend yield</option>
+     <option value="mcap">Largest market cap</option>
+     <option value="name">Name A–Z</option></select></div>
+   </div>
+   <div class="trow">
+    <label class="toggle"><input type="checkbox" id="comb"> <span id="combLbl">Combine Alphabet (GOOGL + GOOG)</span></label>
+    <span id="pills"></span>
+   </div>
+  </div>
+  <div id="listArea">
+   <p class="count">Top 15 of 101 holdings (preview; open in Safari or Chrome for interactive search &amp; all pages)</p><div class="lhead"><span>#</span><span>Company</span><span>Your stake</span><span>Your shares</span><span>Est. dividend</span></div><div class="list"><div class="row"><span class="rk">1</span><span class="who"><span class="tk">AAPL</span><span class="cc">US</span><span class="nm">Apple Inc.</span><span class="meta">Technology Hardware, Storage &amp; Peripherals · Mkt cap $4.99T</span></span><span class="num usd"><i>Your stake</i>$756.09<small>7.56% of QNDX</small></span><span class="num sh"><i>Your shares</i>2.2018 sh<small>@$343.40</small></span><span class="num dv"><i>Dividend</i>$2.38/yr<small>0.32% yield</small></span></div><div class="row"><span class="rk">2</span><span class="who"><span class="tk">MSFT</span><span class="cc">US</span><span class="nm">Microsoft Corporation</span><span class="meta">Systems Software · Mkt cap $3.43T</span></span><span class="num usd"><i>Your stake</i>$519.86<small>5.20% of QNDX</small></span><span class="num sh"><i>Your shares</i>1.1256 sh<small>@$461.84</small></span><span class="num dv"><i>Dividend</i>$4.41/yr<small>0.85% yield</small></span></div><div class="row"><span class="rk">3</span><span class="who"><span class="tk">NVDA</span><span class="cc">US</span><span class="nm">NVIDIA Corporation</span><span class="meta">Semiconductors · Mkt cap $3.37T</span></span><span class="num usd"><i>Your stake</i>$511.46<small>5.11% of QNDX</small></span><span class="num sh"><i>Your shares</i>3.6504 sh<small>@$140.11</small></span><span class="num dv"><i>Dividend</i>$3.65/yr<small>0.71% yield</small></span></div><div class="row"><span class="rk">4</span><span class="who"><span class="tk">AMZN</span><span class="cc">US</span><span class="nm">Amazon.com, Inc.</span><span class="meta">Broadline Retail · Mkt cap $2.96T</span></span><span class="num usd"><i>Your stake</i>$448.98<small>4.49% of QNDX</small></span><span class="num sh"><i>Your shares</i>1.6387 sh<small>@$273.99</small></span><span class="num dv zero"><i>Dividend</i>None<small>no dividend</small></span></div><div class="row"><span class="rk">5</span><span class="who"><span class="tk">AVGO</span><span class="cc">US</span><span class="nm">Broadcom Inc.</span><span class="meta">Semiconductors · Mkt cap $1.90T</span></span><span class="num usd"><i>Your stake</i>$429.89<small>4.30% of QNDX</small></span><span class="num sh"><i>Your shares</i>1.0802 sh<small>@$397.98</small></span><span class="num dv"><i>Dividend</i>$2.81/yr<small>0.65% yield</small></span></div><div class="row"><span class="rk">6</span><span class="who"><span class="tk">META</span><span class="cc">US</span><span class="nm">Meta Platforms, Inc.</span><span class="meta">Interactive Media &amp; Services · Mkt cap $1.85T</span></span><span class="num usd"><i>Your stake</i>$362.34<small>3.62% of QNDX</small></span><span class="num sh"><i>Your shares</i>0.5018 sh<small>@$722.07</small></span><span class="num dv"><i>Dividend</i>$1.05/yr<small>0.29% yield</small></span></div><div class="row"><span class="rk">7</span><span class="who"><span class="tk">SPCX</span><span class="cc">US</span><span class="nm">Space Exploration Technologies Corp.</span><span class="meta">Alternative Carriers · Mkt cap $2.09T</span></span><span class="num usd"><i>Your stake</i>$355.45<small>3.55% of QNDX</small></span><span class="num sh"><i>Your shares</i>2.3007 sh<small>@$154.50</small></span><span class="num dv zero"><i>Dividend</i>None<small>no dividend</small></span></div><div class="row"><span class="rk">8</span><span class="who"><span class="tk">AMD</span><span class="cc">US</span><span class="nm">Advanced Micro Devices, Inc.</span><span class="meta">Semiconductors · Mkt cap $789.98B</span></span><span class="num usd"><i>Your stake</i>$345.65<small>3.46% of QNDX</small></span><span class="num sh"><i>Your shares</i>0.7247 sh<small>@$476.95</small></span><span class="num dv zero"><i>Dividend</i>None<small>no dividend</small></span></div><div class="row"><span class="rk">9</span><span class="who"><span class="tk">TSLA</span><span class="cc">US</span><span class="nm">Tesla, Inc.</span><span class="meta">Automobile Manufacturers · Mkt cap $1.52T</span></span><span class="num usd"><i>Your stake</i>$343.63<small>3.44% of QNDX</small></span><span class="num sh"><i>Your shares</i>0.8943 sh<small>@$384.24</small></span><span class="num dv zero"><i>Dividend</i>None<small>no dividend</small></span></div><div class="row"><span class="rk">10</span><span class="who"><span class="tk">MU</span><span class="cc">US</span><span class="nm">Micron Technology, Inc.</span><span class="meta">Semiconductors · Mkt cap $805.42B</span></span><span class="num usd"><i>Your stake</i>$327.42<small>3.27% of QNDX</small></span><span class="num sh"><i>Your shares</i>0.4596 sh<small>@$712.35</small></span><span class="num dv"><i>Dividend</i>$0.28/yr<small>0.08% yield</small></span></div><div class="row"><span class="rk">11</span><span class="who"><span class="tk">WMT</span><span class="cc">US</span><span class="nm">Walmart Inc.</span><span class="meta">Consumer Staples Merchandise Retail · Mkt cap $986.72B</span></span><span class="num usd"><i>Your stake</i>$304.26<small>3.04% of QNDX</small></span><span class="num sh"><i>Your shares</i>2.4417 sh<small>@$124.61</small></span><span class="num dv"><i>Dividend</i>$2.42/yr<small>0.79% yield</small></span></div><div class="row"><span class="rk">12</span><span class="who"><span class="tk">ANT</span><span class="cc">US</span><span class="nm">Anthropic, PBC</span><span class="meta">Application Software · Mkt cap $2.05T</span></span><span class="num usd"><i>Your stake</i>$285.26<small>2.85% of QNDX</small></span><span class="num sh"><i>Your shares</i>1.8974 sh<small>@$150.34</small></span><span class="num dv zero"><i>Dividend</i>None<small>no dividend</small></span></div><div class="row"><span class="rk">13</span><span class="who"><span class="tk">GOOGL</span><span class="cc">US</span><span class="nm">Alphabet Inc. (Class A)</span><span class="meta">Interactive Media &amp; Services · Mkt cap $3.51T</span></span><span class="num usd"><i>Your stake</i>$254.56<small>2.55% of QNDX</small></span><span class="num sh"><i>Your shares</i>0.8915 sh<small>@$285.55</small></span><span class="num dv"><i>Dividend</i>$0.78/yr<small>0.31% yield</small></span></div><div class="row"><span class="rk">14</span><span class="who"><span class="tk">GOOG</span><span class="cc">US</span><span class="nm">Alphabet Inc. (Class C)</span><span class="meta">Interactive Media &amp; Services · Mkt cap $3.49T</span></span><span class="num usd"><i>Your stake</i>$237.78<small>2.38% of QNDX</small></span><span class="num sh"><i>Your shares</i>0.8439 sh<small>@$281.75</small></span><span class="num dv"><i>Dividend</i>$0.74/yr<small>0.31% yield</small></span></div><div class="row"><span class="rk">15</span><span class="who"><span class="tk">CSCO</span><span class="cc">US</span><span class="nm">Cisco Systems, Inc.</span><span class="meta">Communications Equipment · Mkt cap $532.04B</span></span><span class="num usd"><i>Your stake</i>$233.57<small>2.34% of QNDX</small></span><span class="num sh"><i>Your shares</i>1.7308 sh<small>@$134.95</small></span><span class="num dv"><i>Dividend</i>$2.91/yr<small>1.25% yield</small></span></div></div>
+  </div>
+ </section>
+
+ <section id="world" role="tabpanel" aria-labelledby="t-world" hidden>
+  <div class="head"><h2>Where your QNDX is</h2><p>Sectors, concentration &amp; Dec 2026 reconstitution</p></div>
+  <div id="worldBody"><p class="empty">Loading breakdown…</p></div>
+ </section>
+
+ <section id="income" role="tabpanel" aria-labelledby="t-income" hidden>
+  <div id="incomeBody"></div>
+ </section>
+</main>
+
+<div class="sheet" id="sheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="shTitle" id="sbox"></div></div>
+
+<footer><div class="wrap">
+ <p>Holdings: All 101 Nasdaq-100 equity constituents (100 companies; 99.98% equity weight, 0.02% cash/collateral) reflecting the December 21, 2026 Nasdaq-100 Annual Reconstitution, tracked by State Street SPDR Portfolio Nasdaq 100 ETF (QNDX; 0.10% gross expense ratio, launched June 23, 2026).</p>
+ <p>QNDX closes (Dec 15–29, 2026), fund metrics (~$1.46B net assets, 63.7M shares outstanding), and 2026 distributions ($0.02723 paid Sep 23, 2026; $0.04712 paid Dec 23, 2026) from <a href="https://www.ssga.com/" target="_blank" rel="noopener">State Street Global Advisors</a> and <a href="https://stockanalysis.com/etf/qndx/" target="_blank" rel="noopener">stockanalysis.com</a>.</p>
+ <p>Company dividends cover all 101 of 101 holdings (61 dividend payers, 40 non-payers) checked Dec 2026 via Financial Modeling Prep and stockanalysis.com. Each company's share count in the fund is worked back from its two-decimal weight and Dec 23 price, so small positions can be off by a few percent. Estimates, not investment advice.</p>
+</div></footer>
+
+<script>window.QNDXP={"TNA":1455559377,"NAV":22.86,"EXPENSE":0.1,"ALIAS":{"GOOGL":"Alphabet Inc.","GOOG":"Alphabet Inc."},"SECS":["Information Technology","Consumer Discretionary","Communication Services","Consumer Staples","Health Care","Materials","Industrials","Utilities","Energy","Financials"],"SUBS":["Technology Hardware, Storage & Peripherals","Systems Software","Semiconductors","Broadline Retail","Interactive Media & Services","Alternative Carriers","Automobile Manufacturers","Consumer Staples Merchandise Retail","Application Software","Communications Equipment","Movies & Entertainment","Biotechnology","Semiconductor Materials & Equipment","Industrial Gases","Internet Services & Infrastructure","Soft Drinks & Non-alcoholic Beverages","Wireless Telecommunication Services","Health Care Equipment","Advertising","Human Resource & Employment Services","Restaurants","Hotels, Resorts & Cruise Lines","Electric Utilities","Integrated Telecommunication Services","Rail Transportation","Diversified Support Services","Packaged Foods & Meats","Industrial Conglomerates","Automotive Retail","Apparel Retail","Household Products","Trading Companies & Distributors","Construction Machinery & Heavy Transportation Equipment","Aerospace & Defense","Oil & Gas Exploration & Production","Oil & Gas Equipment & Services","Transaction & Payment Processing Services","Construction & Engineering","Interactive Home Entertainment","Research & Consulting Services","Health Care Supplies"],"COUNTRIES":{"US":["United States","North America"],"CA":["Canada","North America"],"NL":["Netherlands","Europe"],"GB":["United Kingdom","Europe"],"ES":["Spain","Europe"],"CN":["China","Asia-Pacific"],"UY":["Uruguay (LatAm HQ)","Latin America"]},"DIVS":{"AAPL":{"d":1.08,"f":"Q","s":"FMP","y":0.315},"MSFT":{"d":3.92,"f":"Q","s":"FMP","y":0.849},"NVDA":{"d":1,"f":"Q","s":"FMP","y":0.714},"AMZN":{"d":0,"f":"","s":"FMP","y":0},"AVGO":{"d":2.6,"f":"Q","s":"SA","y":0.653},"META":{"d":2.1,"f":"Q","s":"FMP","y":0.291},"SPCX":{"d":0,"f":"","s":"SA","y":0},"MU":{"d":0.6,"f":"Q","s":"SA","y":0.084},"AMD":{"d":0,"f":"","s":"FMP","y":0,"n":"Hasn't paid a regular dividend"},"TSLA":{"d":0,"f":"","s":"FMP","y":0},"WMT":{"d":0.99,"f":"Q","s":"FMP","y":0.794},"ANT":{"d":0,"f":"","s":"SA","y":0},"GOOGL":{"d":0.88,"f":"Q","s":"FMP","y":0.308},"GOOG":{"d":0.88,"f":"Q","s":"FMP","y":0.312,"n":"Same dividend per share as GOOGL"},"CSCO":{"d":1.68,"f":"Q","s":"FMP","y":1.245},"PLTR":{"d":0,"f":"","s":"FMP","y":0},"COST":{"d":5.88,"f":"Q","s":"FMP","y":0.556,"n":"Also paid a $30 special dividend on Nov 24, 2026 (not counted)"},"PANW":{"d":0,"f":"","s":"SA","y":0},"INTC":{"d":0,"f":"","s":"FMP","y":0,"n":"Suspended after August 2024"},"TXN":{"d":6.08,"f":"Q","s":"SA","y":2.082},"NFLX":{"d":0,"f":"","s":"SA","y":0},"CRWD":{"d":0,"f":"","s":"SA","y":0},"AMGN":{"d":10.08,"f":"Q","s":"SA","y":2.115},"AMAT":{"d":2.12,"f":"Q","s":"SA","y":0.711},"LIN":{"d":6.4,"f":"Q","s":"SA","y":1.25},"LRCX":{"d":1.32,"f":"Q","s":"SA","y":0.728},"SHOP":{"d":0,"f":"","s":"SA","y":0,"n":"Doesn't pay a dividend"},"GILD":{"d":3.28,"f":"Q","s":"SA","y":1.977},"PEP":{"d":5.92,"f":"Q","s":"FMP","y":4.173},"KLAC":{"d":0.92,"f":"Q","s":"SA","y":0.66},"TMUS":{"d":4.68,"f":"Q","s":"SA","y":2.727},"QCOM":{"d":3.68,"f":"Q","s":"SA","y":2.257},"ADI":{"d":4.4,"f":"Q","s":"SA","y":1.227},"ISRG":{"d":0,"f":"","s":"SA","y":0},"APP":{"d":0,"f":"","s":"SA","y":0},"FTNT":{"d":0,"f":"","s":"SA","y":0},"MRVL":{"d":0.24,"f":"Q","s":"SA","y":0.15},"STX":{"d":2.96,"f":"Q","s":"SA","y":0.491},"WDC":{"d":0.7,"f":"Q","s":"SA","y":0.199},"VRTX":{"d":0,"f":"","s":"SA","y":0},"ASML":{"d":8.6736,"f":"Q","s":"SA","y":0.631,"n":"Last 12 months, including the larger April final dividend"},"ADP":{"d":6.8,"f":"Q","s":"SA","y":2.116},"SBUX":{"d":2.52,"f":"Q","s":"FMP","y":2.337},"BKNG":{"d":1.68,"f":"Q","s":"SA","y":1.126},"REGN":{"d":3.76,"f":"Q","s":"SA","y":0.359},"MAR":{"d":2.92,"f":"Q","s":"SA","y":0.715},"SNDK":{"d":0,"f":"","s":"SA","y":0},"MRNA":{"d":0,"f":"","s":"SA","y":0},"CEG":{"d":1.71,"f":"Q","s":"SA","y":0.613},"CMCSA":{"d":1.32,"f":"Q","s":"SA","y":4.798},"CSX":{"d":0.56,"f":"Q","s":"SA","y":1.117},"CTAS":{"d":2.08,"f":"Q","s":"SA","y":0.897},"MNST":{"d":0,"f":"","s":"SA","y":0},"ARM":{"d":0,"f":"","s":"SA","y":0},"SNPS":{"d":0,"f":"","s":"SA","y":0},"MDLZ":{"d":2.08,"f":"Q","s":"SA","y":3.23},"ADBE":{"d":0,"f":"","s":"SA","y":0},"HLT":{"d":0.6,"f":"Q","s":"SA","y":0.167},"ABNB":{"d":0,"f":"","s":"SA","y":0},"MELI":{"d":0,"f":"","s":"SA","y":0},"CDNS":{"d":0,"f":"","s":"SA","y":0},"GM":{"d":0.72,"f":"Q","s":"SA","y":0.795},"HON":{"d":2.8,"f":"Q","s":"SA","y":1.186},"INTU":{"d":5.52,"f":"Q","s":"SA","y":1.987},"DASH":{"d":0,"f":"","s":"SA","y":0},"ORLY":{"d":0,"f":"","s":"SA","y":0},"MPWR":{"d":8,"f":"Q","s":"SA","y":0.561},"AEP":{"d":3.88,"f":"Q","s":"SA","y":3.069},"NXPI":{"d":4.06,"f":"Q","s":"SA","y":1.509},"DDOG":{"d":0,"f":"","s":"SA","y":0},"ROST":{"d":1.78,"f":"Q","s":"SA","y":0.9},"KMB":{"d":5.12,"f":"Q","s":"SA","y":5.046},"PDD":{"d":0,"f":"","s":"SA","y":0},"FAST":{"d":1.04,"f":"Q","s":"SA","y":1.985},"LITE":{"d":0,"f":"","s":"SA","y":0},"IDXX":{"d":0,"f":"","s":"SA","y":0},"PCAR":{"d":3.2,"f":"Q","s":"SA","y":2.965,"n":"Regular annualized rate (excludes variable year-end special dividend)"},"HONA":{"d":1.6,"f":"Q","s":"SA","y":0.925},"XEL":{"d":2.37,"f":"Q","s":"SA","y":2.973},"CCEP":{"d":2.55,"f":"S","s":"SA","y":2.181},"FANG":{"d":4.72,"f":"Q","s":"SA","y":2.672},"BKR":{"d":0.92,"f":"Q","s":"SA","y":1.872},"KDP":{"d":0.92,"f":"Q","s":"SA","y":2.746},"PYPL":{"d":0.56,"f":"Q","s":"SA","y":0.991},"FER":{"d":1.59,"f":"S","s":"SA","y":2.57},"EXC":{"d":1.68,"f":"Q","s":"SA","y":3.806},"ADSK":{"d":0,"f":"","s":"SA","y":0},"ROP":{"d":4,"f":"Q","s":"SA","y":0.872},"TTWO":{"d":0,"f":"","s":"SA","y":0},"PAYX":{"d":4.76,"f":"Q","s":"SA","y":4.167},"TRI":{"d":2.63,"f":"Q","s":"SA","y":2.574},"ALAB":{"d":0,"f":"","s":"SA","y":0},"MDLN":{"d":0,"f":"","s":"SA","y":0},"RKLB":{"d":0,"f":"","s":"SA","y":0},"GEHC":{"d":0.16,"f":"Q","s":"SA","y":0.2},"TER":{"d":0.52,"f":"Q","s":"SA","y":0.236},"AXON":{"d":0,"f":"","s":"SA","y":0},"WDAY":{"d":0,"f":"","s":"SA","y":0},"CPRT":{"d":0,"f":"","s":"SA","y":0},"NBIS":{"d":0,"f":"","s":"SA","y":0},"MSTR":{"d":0,"f":"","s":"SA","y":0}},"SUMMARY":{"count":101,"companies":100,"countries":7,"subs":41,"top10":44.01,"stocks":99.98,"divPaying":61,"newCount":5}};</script>
+<script id="qndx-holdings" type="application/json">[[1,"AAPL","Apple Inc.","US",0,0,320480.0333,110052843.4,343.4,4994106823287,"4.99T",0],[2,"MSFT","Microsoft Corporation","US",1,0,163842.4737,75669008.1,461.84,3432113168810,"3.43T",0],[3,"NVDA","NVIDIA Corporation","US",2,0,531336.0812,74445498.3,140.11,3373147501774,"3.37T",0],[4,"AMZN","Amazon.com, Inc.","US",3,1,238519.2461,65351888.2,273.99,2958097275555,"2.96T",0],[5,"AVGO","Broadcom Inc.","US",2,0,157224.9568,62572388.3,397.98,1902018765749,"1.90T",0],[6,"META","Meta Platforms, Inc.","US",4,2,73041.8874,52741355.6,722.07,1849128892036,"1.85T",0],[7,"SPCX","Space Exploration Technologies Corp.","US",5,2,334874.2431,51738070.6,154.5,2094441935632,"2.09T",0],[8,"AMD","Advanced Micro Devices, Inc.","US",2,0,105485.7996,50311452.1,476.95,789977169435,"789.98B",0],[9,"TSLA","Tesla, Inc.","US",6,1,130173.2344,50017763.6,384.24,1521279123860,"1.52T",0],[10,"MU","Micron Technology, Inc.","US",2,0,66901.5647,47657329.6,712.35,805423083000,"805.42B",0],[11,"WMT","Walmart Inc.","US",7,3,355397.9732,44286141.4,124.61,986717237720,"986.72B",0],[12,"ANT","Anthropic, PBC","US",8,0,276181.6376,41521147.4,150.34,2054872801417,"2.05T",1],[13,"GOOGL","Alphabet Inc. (Class A)","US",4,2,129758.9821,37052677.3,285.55,3512397204487,"3.51T",0],[14,"GOOG","Alphabet Inc. (Class C)","US",4,2,122839.4816,34610023.9,281.75,3493502622533,"3.49T",0],[15,"CSCO","Cisco Systems, Inc.","US",9,0,251925.2636,33997314.3,134.95,532037981268,"532.04B",0],[16,"PLTR","Palantir Technologies Inc.","US",8,0,146950.4412,30643575.5,208.53,502456662031,"502.46B",0],[17,"COST","Costco Wholesale Corporation","US",7,3,28204.3395,29807192.1,1056.83,468993115430,"468.99B",0],[18,"PANW","Palo Alto Networks, Inc.","US",1,0,52377.6649,26592664.2,507.71,416831340423,"416.83B",0],[19,"INTC","Intel Corporation","US",2,0,340125.0517,19557190.5,57.5,305612500404,"305.61B",0],[20,"CRWD","CrowdStrike Holdings, Inc.","US",1,0,65938.5568,17350412.5,263.13,271185522946,"271.19B",0],[21,"TXN","Texas Instruments Incorporated","US",2,0,58212.3003,16998573.8,292.01,266825752954,"266.83B",0],[22,"NFLX","Netflix, Inc.","US",10,2,261788.8,16500548.1,63.03,258817242264,"258.82B",0],[23,"AMGN","Amgen Inc.","US",11,4,34536.8313,16459908.4,476.59,257795886312,"257.80B",0],[24,"AMAT","Applied Materials, Inc.","US",12,0,50785.8434,15136212.8,298.04,234598479385,"234.60B",0],[25,"LIN","Linde plc","US",13,5,29242.932,14971211.5,511.96,235032954441,"235.03B",0],[26,"LRCX","Lam Research Corporation","US",12,0,79802.8034,14461864.0,181.22,226375049149,"226.38B",0],[27,"SHOP","Shopify Inc.","CA",14,0,76961.078,13643659.9,177.28,228076163048,"228.08B",0],[28,"GILD","Gilead Sciences, Inc.","US",11,4,79392.7666,13170466.1,165.89,205762185216,"205.76B",0],[29,"PEP","PepsiCo, Inc.","US",15,3,87864.9621,12463644.9,141.85,195533676229,"195.53B",0],[30,"KLAC","KLA Corporation","US",12,0,83163.0078,11595418.2,139.43,181674602430,"181.67B",0],[31,"TMUS","T-Mobile US, Inc.","US",16,2,67252.5867,11540543.9,171.6,181775714202,"181.78B",0],[32,"QCOM","QUALCOMM Incorporated","US",2,0,68529.3903,11175773.0,163.08,174492322673,"174.49B",0],[33,"ADI","Analog Devices, Inc.","US",2,0,30626.3107,10983820.1,358.64,173108927515,"173.11B",0],[34,"FTNT","Fortinet, Inc.","US",1,0,46899.2488,9755512.7,208.01,152828569161,"152.83B",0],[35,"ISRG","Intuitive Surgical, Inc.","US",17,4,22120.2633,9566792.7,432.49,149923254049,"149.92B",0],[36,"APP","AppLovin Corporation","US",18,2,19130.913,9449523.2,493.94,163655119423,"163.66B",0],[37,"MRVL","Marvell Technology, Inc.","US",2,0,55936.6351,8928605.7,159.62,140067568512,"140.07B",0],[38,"STX","Seagate Technology Holdings plc","US",0,0,14706.5645,8864528.8,602.76,138370966186,"138.37B",0],[39,"VRTX","Vertex Pharmaceuticals Incorporated","US",11,4,16226.7856,8474276.5,522.24,132412251337,"132.41B",0],[40,"WDC","Western Digital Corporation","US",0,0,23775.6886,8342413.6,350.88,131345350807,"131.35B",0],[41,"ADP","Automatic Data Processing, Inc.","US",19,6,25250.8838,8114624.0,321.36,126857502238,"126.86B",0],[42,"ASML","ASML Holding N.V.","NL",12,0,5887.8902,8097497.6,1375.28,522703321698,"522.70B",0],[43,"SBUX","Starbucks Corporation","US",20,1,72093.4118,7773111.7,107.82,122929122131,"122.93B",0],[44,"BKNG","Booking Holdings Inc.","US",21,1,47349.9683,7064141.8,149.19,110950320622,"110.95B",0],[45,"REGN","Regeneron Pharmaceuticals, Inc.","US",11,4,6442.6542,6752223.7,1048.05,105172652234,"105.17B",0],[46,"MAR","Marriott International, Inc.","US",21,1,16478.514,6734274.3,408.67,105237261427,"105.24B",0],[47,"MRNA","Moderna, Inc.","US",11,4,26081.8301,6546539.4,251.0,101556838784,"101.56B",0],[48,"SNDK","Sandisk Corporation","US",0,0,75306.3559,6515505.9,86.52,98479418001,"98.48B",0],[49,"CMCSA","Comcast Corporation","US",23,2,226471.1292,6230220.8,27.51,97685878810,"97.69B",0],[50,"CEG","Constellation Energy Corporation","US",22,7,22308.7957,6220138.4,278.82,98031472380,"98.03B",0],[51,"CTAS","Cintas Corporation","US",25,6,25315.3172,5868596.8,231.82,92081309132,"92.08B",0],[52,"CSX","CSX Corporation","US",24,6,116092.5688,5819720.5,50.13,92345812227,"92.35B",0],[53,"MNST","Monster Beverage Corporation","US",15,3,125064.3333,5541600.6,44.31,86733830925,"86.73B",0],[54,"MDLZ","Mondelez International, Inc.","US",26,3,80835.6725,5205817.3,64.4,81520404459,"81.52B",0],[55,"ADBE","Adobe Inc.","US",8,0,24941.3489,5113225.9,205.01,79790539334,"79.79B",0],[56,"SNPS","Synopsys, Inc.","US",8,0,12107.8407,5081176.4,419.66,79856704500,"79.86B",0],[57,"HLT","Hilton Worldwide Holdings Inc.","US",21,1,14117.4245,5057002.6,358.21,79707399076,"79.71B",1],[58,"ARM","Arm Holdings plc","GB",2,0,28041.5821,5041596.0,179.79,192373381588,"192.37B",0],[59,"ABNB","Airbnb, Inc.","US",21,1,27060.7037,4928295.4,182.12,107000460596,"107.00B",0],[60,"MELI","MercadoLibre, Inc.","UY",3,1,3274.3352,4890809.0,1493.68,75729427249,"75.73B",0],[61,"CDNS","Cadence Design Systems, Inc.","US",8,0,17303.78,4828100.7,279.02,76553284288,"76.55B",0],[62,"GM","General Motors Company","US",6,1,53219.4835,4822749.6,90.62,76438435133,"76.44B",1],[63,"HON","Honeywell International Inc.","US",27,6,20171.2087,4764036.1,236.18,74953682641,"74.95B",0],[64,"INTU","Intuit Inc.","US",8,0,16760.1778,4656815.4,277.85,73207001862,"73.21B",0],[65,"ORLY","O'Reilly Automotive, Inc.","US",28,1,51099.3999,4641869.5,90.84,72856446924,"72.86B",0],[66,"DASH","DoorDash, Inc.","US",20,1,25953.7172,4526847.4,174.42,76047680389,"76.05B",0],[67,"MPWR","Monolithic Power Systems, Inc.","US",2,0,3124.9305,4456338.4,1426.06,69550945193,"69.55B",0],[68,"AEP","American Electric Power Company, Inc.","US",22,7,34942.0851,4417029.0,126.41,68837328530,"68.84B",0],[69,"NXPI","NXP Semiconductors N.V.","NL",2,0,16252.0724,4374082.8,269.14,67838766151,"67.84B",0],[70,"DDOG","Datadog, Inc.","US",8,0,21709.5605,4234232.7,195.04,70422230002,"70.42B",0],[71,"ROST","Ross Stores, Inc.","US",29,1,20113.4309,3979442.3,197.85,62927515832,"62.93B",0],[72,"KMB","Kimberly-Clark Corporation","US",30,3,38863.7766,3943507.4,101.47,62269316214,"62.27B",1],[73,"FAST","Fastenal Company","US",31,6,72979.6927,3824135.9,52.4,60120092272,"60.12B",0],[74,"PDD","PDD Holdings Inc.","CN",3,1,42271.0592,3726193.9,88.15,125467619026,"125.47B",0],[75,"IDXX","IDEXX Laboratories, Inc.","US",17,4,5042.8544,3677501.6,729.25,57459782828,"57.46B",0],[76,"PCAR","PACCAR Inc","US",32,6,32998.3741,3560854.5,107.91,56818249111,"56.82B",0],[77,"LITE","Lumentum Holdings Inc.","US",9,0,5672.7511,3556417.8,626.93,56852919026,"56.85B",0],[78,"HONA","Honeywell Aerospace Inc.","US",33,6,20238.1395,3499781.5,172.93,54825865786,"54.83B",0],[79,"CCEP","Coca-Cola Europacific Partners PLC","GB",15,3,27756.9643,3245066.7,116.91,51187239824,"51.19B",0],[80,"XEL","Xcel Energy Inc.","US",22,7,40488.8111,3228172.9,79.73,51171798367,"51.17B",0],[81,"FANG","Diamondback Energy, Inc.","US",34,8,17822.5334,3148350.5,176.65,51144165595,"51.14B",0],[82,"BKR","Baker Hughes Company","US",35,8,63560.145,3123345.5,49.14,48804121404,"48.80B",0],[83,"KDP","Keurig Dr Pepper Inc.","US",15,3,92541.731,3100148.0,33.5,47825392215,"47.83B",0],[84,"ADSK","Autodesk, Inc.","US",8,0,13542.8916,2981873.9,220.18,45801113604,"45.80B",0],[85,"EXC","Exelon Corporation","US",22,7,66893.019,2952657.9,44.14,45675656398,"45.68B",0],[86,"PYPL","PayPal Holdings, Inc.","US",36,9,51800,2926182.0,56.49,46928151365,"46.93B",0],[87,"FER","Ferrovial N.V.","ES",37,6,46873.3921,2900056.8,61.87,44911567398,"44.91B",0],[88,"ROP","Roper Technologies, Inc.","US",8,0,6216.2551,2852266.5,458.84,45438145058,"45.44B",0],[89,"PAYX","Paychex, Inc.","US",19,6,22420.3303,2561074.3,114.23,40671240450,"40.67B",0],[90,"TRI","Thomson Reuters Corporation","CA",39,6,24629.9088,2516437.8,102.17,44257459197,"44.26B",0],[91,"TTWO","Take-Two Interactive Software, Inc.","US",38,2,11756.6143,2455016.2,208.82,39095689596,"39.10B",0],[92,"GEHC","GE HealthCare Technologies Inc.","US",17,4,29573.0433,2364660.5,79.96,36156968795,"36.16B",0],[93,"MDLN","Medline Inc.","US",40,4,56108.5865,2301013.1,41.01,53705679578,"53.71B",1],[94,"AXON","Axon Enterprise, Inc.","US",33,6,5170.4692,2221388.7,429.63,34984143069,"34.98B",0],[95,"RKLB","Rocket Lab Corporation","US",33,6,40732.4878,2186112.6,53.67,33913081564,"33.91B",0],[96,"ALAB","Astera Labs, Inc.","US",2,0,11030.0741,2181197.2,197.75,34564502896,"34.56B",0],[97,"TER","Teradyne, Inc.","US",12,0,9682.0398,2133050.2,220.31,34400629481,"34.40B",0],[98,"WDAY","Workday, Inc.","US",8,0,12568.5888,2108003.7,167.72,39918122228,"39.92B",0],[99,"CPRT","Copart, Inc.","US",25,6,60472.6338,2061512.1,34.09,29736798919,"29.74B",0],[100,"MSTR","Strategy Inc","US",8,0,26174.9845,1638815.8,62.61,26915877198,"26.92B",0],[101,"NBIS","Nebius Group N.V.","NL",1,0,16865.0278,1536572.7,91.11,26689657200,"26.69B",0]]</script>
+<script>
+{
+const C = window.QNDXP;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Q = C.TNA / C.NAV;
+const CLOSES0 = {"2026-12-09":22.16,"2026-12-10":21.43,"2026-12-11":21.69,"2026-12-14":21.41,"2026-12-15":21.22,"2026-12-16":21.66,"2026-12-17":22.62,"2026-12-18":22.97,"2026-12-21":22.97,"2026-12-22":22.67,"2026-12-23":22.94,"2026-12-24":23.06,"2026-12-28":22.99,"2026-12-29":22.86};
+const PAYOUTS = [
+ {ex:'2026-09-21',pay:'2026-09-23',a:0.02723},
+ {ex:'2026-12-21',pay:'2026-12-23',a:0.04712}
+];
+const NEXT = {window:'Late Mar 2027', lastPay:'2026-12-23', lastAmt:0.04712};
+const ALSO = {GOOGL:'google youtube',GOOG:'google youtube',META:'facebook instagram whatsapp',SPCX:'spacex starlink',ANT:'claude',AMZN:'aws',MSTR:'microstrategy bitcoin',BKNG:'priceline',PDD:'temu pinduoduo',CCEP:'coke',LIN:'linde',TMUS:'tmobile',SNDK:'sandisk',ABNB:'air bnb',HONA:'honeywell',COST:'costco'};
+const LEFT = 'Alnylam (ALNY), CoreWeave (CRWV), DexCom (DXCM), Microchip (MCHP), Old Dominion (ODFL)';
+const PRESETS = [1000, 5000, 10000, 25000, 50000, 100000, 250000];
+const KEY = 'qndx-pocket:v1';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const FREQ = {Q:'paid quarterly', S:'paid twice a year', A:'paid once a year', M:'paid monthly'};
+const SRC = {FMP:'Financial Modeling Prep', SA:'stockanalysis.com'};
+
+const nf = (x, d) => x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const usd = x => { if (!isFinite(x)) return '—'; const a = Math.abs(x); const s = (a >= 0.01 || a === 0) ? nf(a, 2) : a.toPrecision(2); return (x < 0 ? '−$' : '$') + s; };
+const sgn = x => (x > 0 ? '+' : x < 0 ? '−' : '');
+const usdS = x => sgn(x) + '$' + nf(Math.abs(x), 2);
+const wpct = w => w * 100 >= 0.01 ? (w * 100).toFixed(2) + '%' : '<0.01%';
+const shr = x => !(x > 0) ? '0' : x >= 0.0001 ? nf(x, 4) : x.toPrecision(3);
+const bign = x => Math.round(x).toLocaleString('en-US');
+const bigUsd = x => x >= 1e12 ? '$' + (x / 1e12).toFixed(2) + ' trillion' : x >= 1e9 ? '$' + (x / 1e9).toFixed(2) + ' billion' : x >= 1e6 ? '$' + (x / 1e6).toFixed(1) + ' million' : '$' + bign(x);
+const dp = iso => { const [y, m, d] = String(iso).split('-').map(Number); return {y, m, d, dt: new Date(y, (m || 1) - 1, d || 1)}; };
+const fd = (iso, o = {}) => { const p = dp(iso); const mn = MON[p.m - 1] || 'Jan'; let s = mn + ' ' + p.d; if (o.y) s += ', ' + p.y; if (o.w) s = DOW[p.dt.getDay()] + ', ' + s; return s; };
+
+const S = {value: 10000, shares: 0, price: 22.86, lock: 'value', src: 'built', closes: {...CLOSES0},
+ seg: 'all', country: '', sub: '', sector: '', recon: '', tier: '', q: '', sort: 'weight', combine: false, page: 1, showAll: false, live: null, auto: false, tab: 'holdings', theme: 'auto'};
+let SHEET = -1, ROWS = null, GROUPS = [], MULTI = 0, VIEW = [], GROSS_DPS = 0, NET_DPS = 0, dl = null, lastTrigger = null, savedScrollY = 0;
+
+const validIso = iso => {
+ if (!/^\d{4}-\d\d-\d\d$/.test(iso)) return false;
+ const [, m, d] = iso.split('-').map(Number);
+ return m >= 1 && m <= 12 && d >= 1 && d <= 31;
+};
+const latest = () => { const d = Object.keys(S.closes).filter(validIso).sort().pop(); return {date: d, price: S.closes[d]}; };
+const before = date => { const d = Object.keys(S.closes).filter(k => validIso(k) && k < date).sort().pop(); return d ? {date: d, price: S.closes[d]} : null; };
+const N = () => S.lock === 'value' ? S.value / S.price : S.shares;
+const V = () => S.lock === 'value' ? S.value : S.shares * S.price;
+const setHTML = (el, h) => { if (el && el.innerHTML !== h) el.innerHTML = h; };
+const sync = () => { if (S.lock === 'value') S.shares = S.value / S.price; else S.value = S.shares * S.price; };
+
+function applyTheme() {
+ const root = document.documentElement;
+ if (S.theme === 'light' || S.theme === 'dark') root.dataset.theme = S.theme;
+ else if (root.classList.contains('dark')) root.dataset.theme = 'dark';
+ else if (root.classList.contains('light')) root.dataset.theme = 'light';
+ else delete root.dataset.theme;
+ const label = S.theme === 'dark' ? 'Theme: Dark' : S.theme === 'light' ? 'Theme: Light' : 'Theme: Auto';
+ const btn = $('#themeBtn');
+ if (btn) btn.textContent = label;
+}
+window.addEventListener('themechange', applyTheme);
+
+const localIso = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const daysOld = iso => Math.round((dp(localIso()).dt - dp(iso).dt) / 864e5);
+// A looked-up quote is used only if it is newer than the built-in close, not in the future, and within half to double that close.
+const goodLive = q => { const L = latest(); return !!q && typeof q.price === 'number' && isFinite(q.price) && q.price > L.price / 2 && q.price < L.price * 2 && validIso(String(q.date)) && q.date > L.date && daysOld(q.date) >= 0; };
+
+function load() {
+ try {
+  const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (!o) return;
+  if (o.lock === 'shares' || o.lock === 'value') S.lock = o.lock;
+  if (typeof o.value === 'number' && isFinite(o.value) && o.value >= 0 && o.value <= 1e15) S.value = o.value;
+  if (typeof o.shares === 'number' && isFinite(o.shares) && o.shares >= 0 && o.shares <= 1e13) S.shares = o.shares;
+  if (o.typed && typeof o.typed.price === 'number' && isFinite(o.typed.price) && o.typed.price > 0 && o.typed.after >= latest().date) {
+   S.price = o.typed.price; S.src = 'typed';
+  }
+  else if (goodLive(o.live)) { S.live = o.live; S.price = o.live.price; S.src = 'live'; }
+  if (typeof o.auto === 'boolean') S.auto = o.auto;
+  if (typeof o.combine === 'boolean') S.combine = o.combine;
+  if (typeof o.showAll === 'boolean') S.showAll = o.showAll;
+  if (['weight', 'div', 'yield', 'mcap', 'name'].includes(o.sort)) S.sort = o.sort;
+  if (['auto', 'light', 'dark'].includes(o.theme)) S.theme = o.theme;
+ } catch (e) {}
+ try {
+  const qs = new URLSearchParams(location.search);
+  const qv = qs.get('val') || qs.get('balance');
+  const qsh = qs.get('shares') || qs.get('shs');
+  const qpx = qs.get('nav') || qs.get('px') || qs.get('price');
+  if (qpx) {
+   const px = parseInputNumber(qpx);
+   if (px !== null && !isNaN(px) && px > 0 && px < 1e6) { S.price = px; S.src = 'typed'; S.live = null; }
+  }
+  if (qsh) {
+   const sh = parseInputNumber(qsh);
+   if (sh !== null && !isNaN(sh) && sh >= 0) { S.lock = 'shares'; S.shares = sh; }
+  } else if (qv) {
+   const bv = parseInputNumber(qv);
+   if (bv !== null && !isNaN(bv) && bv >= 0) { S.lock = 'value'; S.value = bv; }
+  }
+ } catch (e) {}
+}
+function save() {
+ try { localStorage.setItem(KEY, JSON.stringify({value: S.value, shares: S.shares, lock: S.lock,
+  typed: S.src === 'typed' ? {price: S.price, after: latest().date} : null, live: S.live, auto: S.auto, combine: S.combine, showAll: S.showAll, sort: S.sort, theme: S.theme})); } catch (e) {}
+}
+function useLatest() { const L = latest(); S.price = L.price; S.src = 'built'; S.live = null; sync(); }
+
+function change() {
+ const L = latest();
+ if (S.src !== 'built') { const d = S.price - L.price; return {d, p: d / L.price, label: 'vs ' + fd(L.date) + ' close'}; }
+ const P = before(L.date);
+ if (!P) return null;
+ const d = L.price - P.price;
+ return {d, p: d / P.price, label: fd(L.date) + ' vs ' + fd(P.date)};
+}
+
+/* ---------- top: balance, quote, KPIs ---------- */
+const elVal = $('#val'), elShs = $('#shs'), elPx = $('#px');
+$('#presets').innerHTML = PRESETS.map(v => `<button type="button" class="chip" data-v="${v}" aria-pressed="false">$${v >= 1000 ? v / 1000 + 'K' : v}</button>`).join('');
+
+function renderTop() {
+ const L = latest(), ch = change(), n = N(), v = V();
+ if (document.activeElement !== elVal) { elVal.value = nf(v, 2); $('#valBox').classList.remove('bad'); }
+ if (document.activeElement !== elShs) { elShs.value = nf(n, 4); elShs.classList.remove('bad'); }
+ if (document.activeElement !== elPx) { elPx.value = nf(S.price, 2); elPx.classList.remove('bad'); }
+ $('#lockV').setAttribute('aria-pressed', S.lock === 'value');
+ $('#lockS').setAttribute('aria-pressed', S.lock === 'shares');
+ for (const b of $('#presets').children) b.setAttribute('aria-pressed', S.lock === 'value' && Math.abs(S.value - +b.dataset.v) < 0.005);
+ const srcTxt = S.src === 'typed' ? 'your price' : S.src === 'live' ? fd(S.live.date) + (S.live.time ? ', ' + S.live.time : '') : fd(L.date) + ' close';
+ const chHtml = ch ? `<span class="${ch.d >= 0 ? 'up' : 'down'}">${usdS(ch.d)} (${sgn(ch.p)}${Math.abs(ch.p * 100).toFixed(2)}%)</span>` : '';
+ setHTML($('#quote'), `<span class="q1">QNDX ${usd(S.price)}</span><span class="src">${esc(srcTxt)}</span>${chHtml}`);
+ const st = $('#pxStatus');
+ if (S.src === 'typed') setHTML(st, `Your typed price. <button type="button" class="linkbtn" id="useClose">Use the ${esc(fd(L.date))} close (${usd(L.price)})</button>`);
+ else if (S.src === 'live') setHTML(st, `Looked up from ${S.live.url ? `<a href="${esc(S.live.url)}" target="_blank" rel="noopener noreferrer">${esc(S.live.source)}</a>` : esc(S.live.source)}, ${esc(fd(S.live.date))}. <button type="button" class="linkbtn" id="useClose">Use the ${esc(fd(L.date))} close (${usd(L.price)})</button>`);
+ else { const old = daysOld(L.date); setHTML(st, `${esc(fd(L.date))} close, built in.${old > 4 ? ` <b>That's ${old} days old.</b> Update it for today's value.` : ''}`); }
+ $('#kChT').textContent = S.src === 'built' ? "Day's change" : 'Change since ' + fd(L.date);
+ $('#kSh').textContent = shr(n);
+ $('#kShS').textContent = `at ${usd(S.price)} a share`;
+ const kCh = $('#kCh');
+ if (ch) { kCh.textContent = usdS(ch.d * n); kCh.className = 'v ' + (ch.d >= 0 ? 'up' : 'down'); $('#kChS').textContent = `${sgn(ch.p)}${Math.abs(ch.p * 100).toFixed(2)}% · ${ch.label}`; }
+ else { kCh.textContent = '—'; kCh.className = 'v'; $('#kChS').textContent = 'Previous close unknown'; }
+ $('#kDv').textContent = usd(n * NET_DPS);
+ $('#kDvS').textContent = `est. a year (${(NET_DPS / S.price * 100).toFixed(2)}%) · Dec 23 paid ${usd(n * NEXT.lastAmt)}`;
+ $('#kW').textContent = bign(C.SUMMARY.count) + ' stocks';
+ $('#kWS').textContent = `${C.SUMMARY.companies} companies · top 10 = ${C.SUMMARY.top10.toFixed(2)}%`;
+}
+
+function all() {
+ renderTop();
+ if (S.tab === 'holdings') renderList();
+ else if (S.tab === 'world') renderWorld();
+ else if (S.tab === 'income') renderIncome();
+ save();
+}
+
+function parseInputNumber(raw) {
+ const cleaned = String(raw).trim().replace(/[$,\s]/g, '');
+ if (!cleaned) return null;
+ const m = cleaned.match(/^(\d+(?:\.\d*)?|\.\d+)([kmb])?$/i);
+ if (!m) return NaN;
+ const base = Number(m[1]);
+ const mult = !m[2] ? 1 : m[2].toLowerCase() === 'k' ? 1e3 : m[2].toLowerCase() === 'm' ? 1e6 : 1e9;
+ const val = base * mult;
+ return isFinite(val) && val <= 1e15 ? val : NaN;
+}
+
+elVal.addEventListener('input', () => {
+ const x = parseInputNumber(elVal.value);
+ const ok = x !== null && !isNaN(x) && x >= 0;
+ $('#valBox').classList.toggle('bad', elVal.value.trim() !== '' && !ok);
+ if (ok) { S.lock = 'value'; S.value = x; sync(); all(); }
+});
+elShs.addEventListener('input', () => {
+ const x = parseInputNumber(elShs.value);
+ const ok = x !== null && !isNaN(x) && x >= 0;
+ elShs.classList.toggle('bad', elShs.value.trim() !== '' && !ok);
+ if (ok) { S.lock = 'shares'; S.shares = x; sync(); all(); }
+});
+elPx.addEventListener('input', () => {
+ const x = parseInputNumber(elPx.value);
+ const ok = x !== null && !isNaN(x) && x > 0 && x < 1000000;
+ elPx.classList.toggle('bad', elPx.value.trim() !== '' && !ok);
+ if (ok) { S.price = x; S.src = 'typed'; S.live = null; sync(); all(); }
+});
+for (const el of [elVal, elShs, elPx]) {
+ el.addEventListener('focus', () => {
+  try { el.select(); } catch (e) {}
+  const keep = ev => { ev.preventDefault(); };
+  el.addEventListener('mouseup', keep, {once: true});
+  setTimeout(() => el.removeEventListener('mouseup', keep), 300);
+ });
+ el.addEventListener('keydown', e => { if (e.key === 'Enter') el.blur(); });
+ el.addEventListener('blur', renderTop);
+}
+$('#lockV').addEventListener('click', () => { S.lock = 'value'; sync(); all(); });
+$('#lockS').addEventListener('click', () => { S.lock = 'shares'; sync(); all(); });
+$('#presets').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; S.lock = 'value'; S.value = +b.dataset.v; sync(); all(); });
+$('#pxStatus').addEventListener('click', e => { if (e.target.id === 'useClose') { useLatest(); all(); } });
+$('#themeBtn').addEventListener('click', () => {
+ S.theme = S.theme === 'auto' ? 'dark' : S.theme === 'dark' ? 'light' : 'auto';
+ applyTheme(); save();
+});
+
+/* ---------- holdings ---------- */
+function divOf(e, n) {
+ let amt = 0, est = false, zero = 0, missing = 0, weightedY = 0, coveredW = 0;
+ for (const l of e.lines) {
+  const d = l.div;
+  if (!d) { missing++; continue; }
+  coveredW += l.w;
+  if (d.d > 0) {
+   est = true;
+   amt += n * l.per * d.d;
+   if (typeof d.y === 'number') weightedY += l.w * d.y;
+  } else {
+   zero++;
+  }
+ }
+ if (est) {
+  const part = missing > 0;
+  const y = coveredW > 0 ? (weightedY / coveredW) : null;
+  return {status: 'est', amt, y, part};
+ }
+ if (zero && !missing) return {status: 'zero', amt: 0, y: 0};
+ return {status: 'na'};
+}
+
+function prep(arr) {
+ GROSS_DPS = 0;
+ ROWS = arr.map((a, i) => {
+  // [rank, ticker, name, cc, subIdx, secIdx, fundShares, fundMv, stockPx, mcapNum, mcapStr, isNew]
+  const [rank, t, nm, cc, sub, sec, sh, mv, px, mcap, mcapStr, isNew] = a;
+  const key = t + '|' + cc;
+  const per = sh / Q;
+  const div = C.DIVS[t] || null;
+  if (div && div.d > 0) GROSS_DPS += per * div.d;
+  return {i, rank, t, n: nm, cc, sub, sec, sh, mv, px, mcap, mcapStr, isNew: !!isNew, key, g: C.ALIAS[t] || nm, w: mv / C.TNA, per, div};
+ });
+ // Net annual dividend per QNDX share = gross underlying dividends minus 0.10% annual expense ratio on NAV
+ NET_DPS = Math.max(0, GROSS_DPS - C.NAV * (C.EXPENSE / 100));
+ for (const r of ROWS) r.lines = [r];
+ const m = new Map();
+ for (const r of ROWS) {
+  let G = m.get(r.g);
+  if (!G) { G = {n: r.g, lines: [], w: 0, mv: 0, mcap: 0, isNew: false}; m.set(r.g, G); }
+  G.lines.push(r);
+  G.w += r.w;
+  G.mv += r.mv;
+  G.mcap = Math.max(G.mcap, r.mcap);
+  if (r.isNew) G.isNew = true;
+ }
+ GROUPS = [...m.values()];
+ for (const G of GROUPS) {
+  G.lines.sort((a, b) => a.rank - b.rank);
+  const p = G.lines[0];
+  G.rank = p.rank; G.t = p.t; G.cc = p.cc; G.sub = p.sub; G.sec = p.sec; G.mcapStr = p.mcapStr;
+ }
+ MULTI = GROUPS.filter(G => G.lines.length > 1).length;
+ $('#combLbl').textContent = `Combine Alphabet (GOOGL + GOOG)`;
+
+ const secs = C.SECS.map((nm, idx) => ({idx, nm, n: ROWS.filter(r => r.sec === idx).length})).filter(s => s.n > 0).sort((a, b) => b.n - a.n || a.nm.localeCompare(b.nm));
+ $('#fSec').innerHTML = `<option value="">All sectors (${secs.length})</option>` + secs.map(s => `<option value="${s.idx}">${esc(s.nm)} (${s.n})</option>`).join('');
+
+ const subs = C.SUBS.map((nm, idx) => ({idx, nm, n: ROWS.filter(r => r.sub === idx).length})).filter(s => s.n > 0).sort((a, b) => a.nm.localeCompare(b.nm));
+ $('#fSub').innerHTML = `<option value="">All sub-industries (${subs.length})</option>` + subs.map(s => `<option value="${s.idx}">${esc(s.nm)} (${s.n})</option>`).join('');
+
+ const payCnt = ROWS.filter(r => r.div && r.div.d > 0).length;
+ const intlCnt = ROWS.filter(r => r.cc !== 'US').length;
+ const newCnt = ROWS.filter(r => r.isNew).length;
+ const segBtns = $('#segs').querySelectorAll('[data-seg]');
+ segBtns.forEach(b => {
+  if (b.dataset.seg === 'new') b.textContent = `New Dec ’26 (${newCnt})`;
+  if (b.dataset.seg === 'div') b.textContent = `Dividend payers (${payCnt})`;
+  if (b.dataset.seg === 'intl') b.textContent = `Non-US (${intlCnt})`;
+ });
+}
+
+function filtered() {
+ let L = S.combine ? GROUPS : ROWS;
+ const q = S.q.trim().toLowerCase();
+ L = L.filter(e => {
+  if (S.seg === 'intl' && e.cc === 'US') return false;
+  if (S.seg === 'new' && !e.isNew) return false;
+  if (S.seg === 'div' && !e.lines.some(l => l.div && l.div.d > 0)) return false;
+  if (S.recon === 'new' && !e.isNew) return false;
+  if (S.recon === 'existing' && e.isNew) return false;
+  if (S.country && !e.lines.some(l => l.cc === S.country)) return false;
+  if (S.sub !== '' && !e.lines.some(l => l.sub === +S.sub)) return false;
+  if (S.sector !== '' && !e.lines.some(l => l.sec === +S.sector)) return false;
+  if (q && !e.n.toLowerCase().includes(q) && !e.lines.some(l => l.t.toLowerCase().includes(q) || l.n.toLowerCase().includes(q) || (ALSO[l.t] || '').includes(q) || C.SECS[l.sec].toLowerCase().includes(q) || C.SUBS[l.sub].toLowerCase().includes(q))) return false;
+  return true;
+ });
+ if (S.seg === 'top10' || S.seg === 'top25') L = [...L].sort((a, b) => b.w - a.w || a.rank - b.rank).slice(0, S.seg === 'top10' ? 10 : 25);
+ if (S.tier) L = L.filter(e => S.tier === 'next15' ? e.rank > 10 && e.rank <= 25 : e.rank > 25);
+ const n = N();
+ const D = L.map(e => { const d = divOf(e, n); return {e, a: d.status === 'est' ? d.amt : 0, y: d.status === 'est' && d.y != null ? d.y : 0}; });
+ const k = S.sort;
+ D.sort(
+  k === 'div' ? (a, b) => b.a - a.a || b.e.w - a.e.w :
+  k === 'yield' ? (a, b) => b.y - a.y || b.e.w - a.e.w :
+  k === 'mcap' ? (a, b) => b.e.mcap - a.e.mcap || b.e.w - a.e.w :
+  k === 'name' ? (a, b) => a.e.n.localeCompare(b.e.n) :
+  (a, b) => b.e.w - a.e.w || a.e.rank - b.e.rank
+ );
+ return D.map(x => x.e);
+}
+
+function rowHTML(e, k) {
+ const n = N(), v = V(), L = e.lines, p = L[0], d = divOf(e, n);
+ const uniqCcs = [...new Set(L.map(l => l.cc))];
+ const ccs = uniqCcs.map(c => `<span class="cc">${esc(c)}</span>`).join('');
+ const newBadge = e.isNew ? `<span class="newb" title="Added in Dec 21, 2026 Nasdaq-100 Reconstitution">NEW</span>` : '';
+ const sh = L.length > 1 ? `${L.length} classes` : shr(n * p.per) + ' sh';
+ let dv, ys, cls = '';
+ if (d.status === 'est') { dv = usd(d.amt) + '/yr'; ys = d.y != null ? d.y.toFixed(2) + '% yield' : ''; }
+ else { dv = 'None'; ys = 'no dividend'; cls = 'zero'; }
+ return `<button type="button" class="row" data-k="${k}">
+ <span class="rk">${p.rank}</span>
+ <span class="who"><span class="tk">${esc(L.length > 1 ? L.map(l => l.t).join(' + ') : e.t)}</span>${ccs}${newBadge}<span class="nm">${esc(e.n)}</span><span class="meta">${esc(C.SUBS[p.sub])} · $${esc(e.mcapStr)} mkt cap</span></span>
+ <span class="num usd"><i>Your stake</i>${usd(v * e.w)}<small>${wpct(e.w)} of QNDX</small></span>
+ <span class="num sh"><i>Your shares</i>${sh}<small>${L.length > 1 ? 'GOOGL + GOOG' : '@' + usd(p.px)}</small></span>
+ <span class="num dv ${cls}"><i>Dividend</i>${dv}<small>${ys}</small></span></button>`;
+}
+
+function renderList() {
+ if (!ROWS) return;
+ VIEW = filtered();
+ const perPage = S.showAll ? Math.max(1, VIEW.length) : 50;
+ const pages = Math.max(1, Math.ceil(VIEW.length / perPage));
+ if (S.page > pages) S.page = pages;
+ const a = (S.page - 1) * perPage, b = Math.min(VIEW.length, a + perPage);
+ const what = S.combine ? 'companies' : 'holdings';
+ const sliceWeight = VIEW.reduce((s, e) => s + e.w, 0);
+ let h = `<p class="count" aria-live="polite">${VIEW.length ? `${bign(a + 1)}–${bign(b)} of ${bign(VIEW.length)} ${what} · ${(sliceWeight * 100).toFixed(2)}% of QNDX (${usd(V() * sliceWeight)})` : 'No matches'}</p>`;
+ if (!VIEW.length) h += `<p class="empty">Nothing matches. <button type="button" class="linkbtn" id="clearAll">Clear the filters</button></p>`;
+ else {
+  h += `<div class="lhead"><span>#</span><span>Company</span><span>Your stake</span><span>Your shares</span><span>Est. dividend</span></div><div class="list">`;
+  for (let i = a; i < b; i++) h += rowHTML(VIEW[i], i);
+  h += `</div>`;
+  if (VIEW.length > 50) {
+   h += `<div class="pager"><div class="pager-btns"><button type="button" class="btn" id="prev" ${S.showAll || S.page <= 1 ? 'disabled' : ''}>Previous</button><span class="count">${S.showAll ? `Showing all ${VIEW.length}` : `Page ${S.page} of ${pages}`}</span><button type="button" class="btn" id="next" ${S.showAll || S.page >= pages ? 'disabled' : ''}>Next</button></div><button type="button" class="btn" id="togAll">${S.showAll ? '50 per page' : `Show all ${VIEW.length}`}</button></div>`;
+  }
+ }
+ $('#listArea').innerHTML = h;
+ const pills = [];
+ if (S.country) pills.push(`<span class="pill">Country: ${esc(C.COUNTRIES[S.country][0])} <button type="button" data-clear="country" aria-label="Remove country filter">✕</button></span>`);
+ if (S.recon) pills.push(`<span class="pill">${S.recon === 'new' ? 'Dec 21 New Additions' : 'Existing Constituents'} <button type="button" data-clear="recon" aria-label="Remove reconstitution filter">✕</button></span>`);
+ if (S.tier) pills.push(`<span class="pill">${S.tier === 'next15' ? 'Holdings #11–25' : 'Holdings #26–101'} <button type="button" data-clear="tier" aria-label="Remove size filter">✕</button></span>`);
+ $('#pills').innerHTML = pills.join('');
+ for (const b2 of $('#segs').children) {
+  const tot = S.combine ? GROUPS.length : ROWS.length;
+  if (b2.dataset.seg === 'all') b2.textContent = `All (${tot})`;
+  b2.setAttribute('aria-pressed', b2.dataset.seg === S.seg);
+ }
+ $('#fSec').value = S.sector; $('#fSub').value = S.sub; $('#fSort').value = S.sort; $('#comb').checked = S.combine;
+ $('#qClear').hidden = !S.q;
+}
+
+$('#listArea').addEventListener('click', e => {
+ const r = e.target.closest('.row');
+ if (r && VIEW[+r.dataset.k]) { lastTrigger = r; SHEET = +r.dataset.k; openSheet(VIEW[SHEET]); return; }
+ if (e.target.id === 'prev' || e.target.id === 'next') { S.page += e.target.id === 'next' ? 1 : -1; renderList(); $('#holdings').scrollIntoView({block: 'start'}); return; }
+ if (e.target.id === 'togAll') { S.showAll = !S.showAll; S.page = 1; renderList(); save(); return; }
+ if (e.target.id === 'clearAll') { Object.assign(S, {seg: 'all', country: '', sub: '', sector: '', recon: '', tier: '', q: '', page: 1}); $('#q').value = ''; renderList(); }
+});
+$('#pills').addEventListener('click', e => {
+ const c = e.target.dataset.clear;
+ if (c === 'country') { S.country = ''; S.page = 1; renderList(); }
+ if (c === 'tier') { S.tier = ''; S.page = 1; renderList(); }
+ if (c === 'recon') { S.recon = ''; S.page = 1; renderList(); }
+});
+$('#segs').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; S.seg = b.dataset.seg; S.recon = ''; S.tier = ''; S.page = 1; renderList(); });
+$('#q').addEventListener('input', e => { S.q = e.target.value; S.page = 1; renderList(); });
+$('#qClear').addEventListener('click', () => { S.q = ''; $('#q').value = ''; S.page = 1; renderList(); $('#q').focus(); });
+$('#fSec').addEventListener('change', e => { S.sector = e.target.value; S.page = 1; renderList(); });
+$('#fSub').addEventListener('change', e => { S.sub = e.target.value; S.page = 1; renderList(); });
+$('#fSort').addEventListener('change', e => { S.sort = e.target.value; S.page = 1; renderList(); save(); });
+$('#comb').addEventListener('change', e => { S.combine = e.target.checked; S.tier = ''; S.page = 1; renderList(); save(); });
+
+/* ---------- detail & iPhone help sheets ---------- */
+const BACK = [$('.top'), $('.tabs'), $('main'), $('footer')];
+function showModalSheet(html) {
+ $('#sbox').innerHTML = html;
+ if ($('#sheet').hidden) savedScrollY = window.scrollY;
+ $('#sheet').hidden = false;
+ $('#sbox').scrollTop = 0;
+ for (const el of BACK) el.inert = true;
+ document.body.style.overflow = 'hidden';
+ const closeBtn = $('#sbox .x');
+ if (closeBtn) closeBtn.focus();
+}
+
+function closeSheet() {
+ for (const el of BACK) el.inert = false;
+ $('#sheet').hidden = true;
+ document.body.style.overflow = '';
+ window.scrollTo(0, savedScrollY);
+ if (lastTrigger && document.contains(lastTrigger)) { lastTrigger.focus({preventScroll: true}); }
+ lastTrigger = null;
+}
+
+$('#iosBtn').addEventListener('click', e => {
+ lastTrigger = e.currentTarget; SHEET = -1;
+ showModalSheet(`<div class="shead"><span class="tk">How to use</span><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <h2 id="shTitle">One file. Works offline.</h2>
+ <p class="note">All 101 QNDX Nasdaq-100 holdings, market caps, Dec 2026 reconstitution tags, and dividend estimates are built directly into this single file — so it works offline. Only price updates need internet.</p>
+ <h3>On your iPhone</h3>
+ <p>Previews in Files, Mail and Google Drive don't run the page's code, so buttons and search won't work there. Use the hosted QNDX Pocket page in Claude instead.</p>
+ <h3>On a computer</h3>
+ <p>Download the file and double-click it. It opens in any browser and works without internet.</p>
+ <h3>Price updates</h3>
+ <p>The hosted page has a <b>Get latest price</b> button. In the downloaded file, tap <b>Yahoo Finance</b> and type the price in.</p>
+ <p class="note">Your balance, share lock, sort order, and theme preference are saved in this browser only.</p>`);
+});
+
+function divText(l, n) {
+ const d = l.div;
+ if (!d || !(d.d > 0)) return `<b>None ($0.00/yr).</b> ${esc(l.n)} does not currently pay a regular cash dividend${d && d.n ? ' (' + esc(d.n) + ')' : ''}.`;
+ return `<b>${usd(n * l.per * d.d)} a year to you.</b> ${usd(d.d)} a share annually, ${FREQ[d.f] || 'paid quarterly'}; ${d.y.toFixed(2)}% indicated yield at ${usd(l.px)}.${d.n ? ' ' + esc(d.n) + '.' : ''} Source: ${SRC[d.s] || 'stockanalysis.com'}.`;
+}
+
+function openSheet(e) {
+ const n = N(), v = V(), L = e.lines, p = L[0], d = divOf(e, n), multi = L.length > 1;
+ const uniqCcs = [...new Set(L.map(l => l.cc))];
+ const ccs = uniqCcs.map(c => `<span class="cc">${esc(c)}</span>`).join('');
+ const newBadge = e.isNew ? `<span class="newb">NEW · Dec 21, 2026</span>` : '';
+ let dvB = 'None', dvS = 'no regular dividend';
+ if (d.status === 'est') {
+  dvB = usd(d.amt);
+  dvS = 'a year, before ETF fee' + (d.y != null ? ` · ${d.y.toFixed(2)}% yield` : '');
+ }
+ let h = `<div class="shead"><div><span class="tk">${esc(multi ? L.map(l => l.t).join(' + ') : e.t)}</span>${ccs}${newBadge}</div><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+ <h2 id="shTitle">${esc(e.n)}</h2>
+ <p class="meta">${esc(C.SUBS[p.sub])} · ${esc(C.SECS[p.sec])} · ${esc(C.COUNTRIES[p.cc][0])} · #${p.rank} of ${bign(ROWS.length)} in QNDX</p>
+ <div class="facts">
+  <div><span>Your stake</span><b>${usd(v * e.w)}</b><small>${(e.w * 100).toFixed(2)}% of your QNDX</small></div>
+  <div><span>Your shares</span><b>${multi ? shr(L.reduce((s, l) => s + n * l.per, 0)) : shr(n * p.per)}</b><small>${multi ? 'combined GOOGL + GOOG' : 'at ' + usd(p.px) + '/sh'}</small></div>
+  <div class="res"><span>Est. dividend</span><b>${dvB}</b><small>${dvS}</small></div>
+ </div>`;
+ if (!multi) {
+  const own1 = Q / p.sh;
+  h += `<h3>Your look-through math</h3>
+  <p>${shr(n)} QNDX shares × about ${bign(p.sh)} shares in the fund ÷ ${(Q / 1e6).toFixed(2)} million QNDX shares = <b>${shr(n * p.per)} shares of ${esc(p.t)}</b>.</p>
+  <p>Owning <b>1 full share</b> of ${esc(p.t)} (${usd(p.px)}) indirectly through QNDX takes about <b>${own1 >= 100 ? bign(own1) : nf(own1, 2)} QNDX shares</b> (${usd(own1 * S.price)} at ${usd(S.price)}/sh).</p>
+  <p>Company market cap: <b>$${esc(p.mcapStr)}</b> · Nasdaq-100 Dec 2026 status: <b>${p.isNew ? 'New Addition (Dec 21, 2026)' : 'Existing Constituent'}</b> · Est. QNDX fund position: ${bigUsd(p.mv)} (${bign(p.sh)} shares).</p>
+  <h3>Dividend</h3><p>${divText(p, n)}</p>`;
+ } else {
+  h += `<h3>2 share classes of Alphabet Inc.</h3><div class="scroll"><table><thead><tr><th>Class</th><th>Weight</th><th>Your stake</th><th>Your shares</th><th>Est. dividend</th></tr></thead><tbody>` +
+   L.map(l => { const dd = l.div; const dtx = dd && dd.d > 0 ? usd(n * l.per * dd.d) : 'None'; return `<tr><td><b>${esc(l.t)}</b> · ${esc(l.n)}</td><td>${(l.w * 100).toFixed(2)}%</td><td>${usd(v * l.w)}</td><td>${shr(n * l.per)}</td><td>${dtx}</td></tr>`; }).join('') +
+   `</tbody></table></div>` +
+   L.map(l => `<h3>${esc(l.t)} dividend</h3><p>${divText(l, n)}</p>`).join('');
+ }
+ h += `<p class="note">Company dividend figures are gross underlying payouts before QNDX's 0.10% annual expense ratio.</p>`;
+ h += `<div class="snav"><button type="button" class="btn" data-step="-1" ${SHEET <= 0 ? 'disabled' : ''}>‹ Previous</button><span class="count">${SHEET + 1} of ${VIEW.length}</span><button type="button" class="btn" data-step="1" ${SHEET >= VIEW.length - 1 ? 'disabled' : ''}>Next ›</button></div>`;
+ showModalSheet(h);
+}
+function stepSheet(d) {
+ if (SHEET < 0 || !VIEW[SHEET + d]) return;
+ SHEET += d;
+ openSheet(VIEW[SHEET]);
+ const b = $(`#sbox [data-step="${d}"]`);
+ if (b && !b.disabled) b.focus({preventScroll: true});
+}
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.closest('[data-close]')) closeSheet(); const st = e.target.closest('[data-step]'); if (st) stepSheet(+st.dataset.step); });
+document.addEventListener('keydown', e => { if ($('#sheet').hidden) return; if (e.key === 'ArrowRight') stepSheet(1); else if (e.key === 'ArrowLeft') stepSheet(-1); else if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+
+/* ---------- breakdown ---------- */
+function bars(items, opts) {
+ const max = Math.max(...items.map(x => x.w)) || 1, v = V();
+ return `<div class="bars">` + items.map(x => {
+  const inner = `<b>${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</b><span class="track"><i style="width:${(x.w / max * 100).toFixed(2)}%"></i></span><span class="val">${opts && opts.money ? usd(x.amt) : (x.w * 100).toFixed(2) + '%'}<small>${opts && opts.money ? esc(x.note || '') : usd(v * x.w)}</small></span>`;
+  return x.attr ? `<button type="button" class="bar${opts && opts.acc ? ' acc' : ''}" ${x.attr}>${inner}</button>` : `<div class="bar${opts && opts.acc ? ' acc' : ''}">${inner}</div>`;
+ }).join('') + `</div>`;
+}
+
+function renderWorld() {
+ if (!ROWS) return;
+ const cty = new Map(), sec = new Map(), sub = new Map();
+ const add = (m, k, r) => { const o = m.get(k) || {w: 0, n: 0}; o.w += r.w; o.n++; m.set(k, o); };
+ let top10W = 0, next15W = 0, restW = 0, newW = 0, newN = 0, exW = 0, exN = 0;
+ for (const r of ROWS) {
+  add(cty, r.cc, r); add(sec, r.sec, r); add(sub, r.sub, r);
+  if (r.rank <= 10) top10W += r.w;
+  else if (r.rank <= 25) next15W += r.w;
+  else restW += r.w;
+  if (r.isNew) { newW += r.w; newN++; } else { exW += r.w; exN++; }
+ }
+ const tiers = [
+  {label: 'Top 10 holdings (#1–#10)', sub: 'AAPL, MSFT, NVDA, AMZN, AVGO, META, SPCX, MU, AMD, TSLA', w: top10W, attr: 'data-seg-jump="top10"'},
+  {label: 'Next 15 holdings (#11–#25)', sub: 'WMT, ANT, GOOGL, GOOG, CSCO, PLTR, COST…', w: next15W, attr: 'data-tier="next15"'},
+  {label: 'Remaining 76 holdings (#26–#101)', sub: 'LRCX, SHOP, GILD, PEP, KLAC…', w: restW, attr: 'data-tier="rest"'}
+ ];
+ const reconBars = [
+  {label: 'Existing constituents', sub: bign(exN) + ' stocks retained', w: exW, attr: 'data-recon="existing"'},
+  {label: 'New additions (Dec 21, 2026)', sub: 'ANT, HLT, GM, KMB, MDLN (' + newN + ' stocks)', w: newW, attr: 'data-recon="new"'}
+ ];
+ const Sc = [...sec].map(([k, o]) => ({label: C.SECS[k], sub: bign(o.n) + (o.n === 1 ? ' stock' : ' stocks'), w: o.w, attr: `data-sec="${k}"`})).sort((a, b) => b.w - a.w);
+ const Sb = [...sub].map(([k, o]) => ({label: C.SUBS[k], sub: bign(o.n) + (o.n === 1 ? ' stock' : ' stocks'), w: o.w, attr: `data-sub="${k}"`})).sort((a, b) => b.w - a.w).slice(0, 14);
+ const Ca = [...cty].map(([k, o]) => ({label: C.COUNTRIES[k][0], sub: bign(o.n) + (o.n === 1 ? ' stock' : ' stocks'), w: o.w, attr: `data-cc="${esc(k)}"`})).sort((a, b) => b.w - a.w);
+ const cash = Math.max(0, 1 - C.SUMMARY.stocks / 100);
+ $('#worldBody').innerHTML = `<div class="cols">
+  <div class="sec"><h3>Index concentration</h3>${bars(tiers)}<p class="note">Equity positions total ${C.SUMMARY.stocks.toFixed(2)}%; the remaining ${(cash * 100).toFixed(2)}% (${usd(V() * cash)}) is cash &amp; collateral.</p>
+  <h3 style="margin-top:22px">Dec 21, 2026 annual reconstitution</h3>${bars(reconBars)}<p class="note">Left the index the same day: ${LEFT}.</p></div>
+  <div class="sec"><h3>GICS sectors</h3>${bars(Sc)}<p class="note">PayPal is the only stock here that GICS files under Financials. Nasdaq uses its own industry system to keep banks and insurers out, so PayPal still qualifies. Tap any bar to see its stocks.</p></div>
+  </div>
+  <div class="cols" style="margin-top:26px">
+  <div class="sec"><h3>Top 14 sub-industries</h3>${bars(Sb)}</div>
+  <div class="sec"><h3>Headquarters / domicile</h3>${bars(Ca)}<p class="note">All 101 securities trade on the Nasdaq Stock Market in USD, including 10 international tech &amp; consumer leaders.</p></div>
+  </div>`;
+}
+$('#worldBody').addEventListener('click', e => {
+ const b = e.target.closest('button.bar');
+ if (!b) return;
+ S.q = ''; $('#q').value = ''; S.tier = '';
+ if (b.dataset.cc) { Object.assign(S, {country: b.dataset.cc, sector: '', sub: '', recon: '', seg: 'all', page: 1}); }
+ else if (b.dataset.sec) { Object.assign(S, {sector: b.dataset.sec, country: '', sub: '', recon: '', seg: 'all', page: 1}); }
+ else if (b.dataset.sub) { Object.assign(S, {sub: b.dataset.sub, sector: '', country: '', recon: '', seg: 'all', page: 1}); }
+ else if (b.dataset.recon) { Object.assign(S, {recon: b.dataset.recon, sector: '', sub: '', country: '', seg: 'all', page: 1}); }
+ else if (b.dataset.tier) { Object.assign(S, {tier: b.dataset.tier, seg: 'all', sector: '', sub: '', country: '', recon: '', page: 1}); if (S.combine) S.combine = false; }
+ else if (b.dataset.segJump) { Object.assign(S, {seg: b.dataset.segJump, sector: '', sub: '', country: '', recon: '', page: 1}); }
+ go('holdings');
+ toMain();
+ $('#t-holdings').focus({preventScroll: true});
+});
+
+/* ---------- income & CSV export ---------- */
+function renderIncome() {
+ const n = N(), grossYr = n * GROSS_DPS, feeYr = n * C.NAV * (C.EXPENSE / 100), netYr = n * NET_DPS;
+ // Seasonal quarterly split modeled on QNDX's actual Q3/Q4 2026 distribution weights & Nasdaq-100 payout seasonality
+ const qWeights = [
+  {lbl: "Mar '27", w: 0.22},
+  {lbl: "Jun '27", w: 0.25},
+  {lbl: "Sep '27", w: 0.23},
+  {lbl: "Dec '27", w: 0.30}
+ ];
+ const q = qWeights.map(x => ({lbl: x.lbl, a: NET_DPS * x.w}));
+ const qmax = Math.max(...q.map(x => x.a)) || 1;
+ const hist = PAYOUTS.slice().reverse().map(p => ({label: fd(p.pay, {y: 1}), sub: 'ex-dividend ' + fd(p.ex), w: p.a, amt: p.a * n, note: '$' + p.a.toFixed(5) + ' a share'}));
+ let h = `<div class="hero">
+  <div class="box"><p class="lbl">Your estimated QNDX dividends</p><div class="bigv">${usd(netYr)}</div><p>a year net of QNDX's 0.10% fee ($${NET_DPS.toFixed(4)}/sh, a <b>${(NET_DPS / S.price * 100).toFixed(2)}%</b> net yield at ${usd(S.price)}). Underlying stocks generate ${usd(grossYr)}/yr gross before the ~${usd(feeYr)}/yr ETF fee.</p></div>
+  <div class="box"><p class="lbl">Distribution schedule</p><div class="bigv ink">${esc(NEXT.window)}</div><p>QNDX launched <b>Jun 23, 2026</b> and distributes quarterly. Its latest payout was <b>$${NEXT.lastAmt.toFixed(5)}/sh</b> on Dec 23, 2026 (<b>${usd(n * NEXT.lastAmt)}</b> on your ${shr(n)} shares; ex-date Dec 21).</p></div>
+ </div>
+ <div class="sec"><h3>Projected next four quarterly payouts</h3><div class="qbars">` +
+  q.map(x => `<div class="qb"><b>${usd(x.a * n)}</b><div class="col" style="height:${(x.a / qmax * 140).toFixed(0)}px"></div><span>${esc(x.lbl)}</span></div>`).join('') +
+  `</div><p class="note">Based on current constituent dividend rates across all ${C.SUMMARY.divPaying} dividend-paying Nasdaq-100 stocks net of QNDX's 0.10% expense ratio. The split between quarters is a guess, since QNDX has paid only twice.</p></div>
+ <div class="cols"><div class="sec"><h3>QNDX's actual payouts since Jun 2026 launch</h3>${bars(hist, {money: true, acc: true})}<p class="note">First two quarterly distributions paid in Sep &amp; Dec 2026 totaled $${(0.02723 + 0.04712).toFixed(5)}/sh (${usd(n * (0.02723 + 0.04712))} on your shares).</p></div>
+ <div class="sec"><h3>Biggest dividend contributors in your QNDX</h3><div id="topPayers"></div></div></div>
+ <div class="sec"><h3>Export &amp; Share CSV</h3><p class="note">Exports the holdings list as filtered on the Holdings tab, with your dollars, shares, market caps, reconstitution status, and dividend estimates. On iPhone, tap Share / Download CSV to Save to Files or open in Numbers.</p>
+ <div class="btns"><button type="button" class="btn pri" id="dlCsv">Share / Download CSV</button><button type="button" class="btn" id="cpCsv">Copy CSV</button><span class="count" id="csvMsg" aria-live="polite"></span></div></div>`;
+ $('#incomeBody').innerHTML = h;
+ renderPayers();
+}
+function renderPayers() {
+ const el = $('#topPayers');
+ if (!el || !ROWS) return;
+ const n = N();
+ const top = GROUPS.map(G => ({G, d: divOf(G, n)})).filter(x => x.d.status === 'est').sort((a, b) => b.d.amt - a.d.amt).slice(0, 12);
+ el.innerHTML = bars(top.map(x => ({
+  label: x.G.n,
+  sub: x.G.lines.map(l => l.t).join(' + '),
+  w: x.d.amt,
+  amt: x.d.amt,
+  note: x.d.y != null ? x.d.y.toFixed(2) + '% yield' : ''
+ })), {money: true, acc: true}) +
+  `<p class="note">100% coverage across all ${C.SUMMARY.count} holdings: ${C.SUMMARY.divPaying} pay regular dividends and ${C.SUMMARY.count - C.SUMMARY.divPaying} pay $0.</p>`;
+}
+
+function csvCell(val) {
+ let s = String(val ?? '');
+ if (/^[=+@\-\t\r]/.test(s)) s = "'" + s;
+ return '"' + s.replace(/"/g, '""') + '"';
+}
+
+function csvText() {
+ const list = filtered();
+ const n = N(), v = V(), lines = (S.combine ? list.flatMap(G => G.lines) : list);
+ const out = [['Rank', 'Symbol', 'Company Name', 'Country', 'Sector', 'Sub-industry', 'Dec 2026 Reconstitution Status', 'Weight (%)', 'Your Stake ($)', 'Your Shares', 'Stock Price ($)', 'Market Cap', 'Est. Annual Dividend ($/yr)', 'Dividend Rate ($/sh)', 'Indicated Yield (%)'].map(csvCell).join(',')];
+ for (const l of lines) {
+  const d = l.div;
+  out.push([
+   l.rank, l.t, l.n, C.COUNTRIES[l.cc][0], C.SECS[l.sec], C.SUBS[l.sub],
+   l.isNew ? 'New Addition (Dec 21, 2026)' : 'Existing',
+   (l.w * 100).toFixed(2), (v * l.w).toFixed(2), (n * l.per).toFixed(6),
+   l.px.toFixed(2), l.mcapStr,
+   d && d.d > 0 ? (n * l.per * d.d).toFixed(4) : '0',
+   d ? d.d.toFixed(4) : '0',
+   d && d.d > 0 ? d.y.toFixed(3) : '0'
+  ].map(csvCell).join(','));
+ }
+ return {csv: out.join('\r\n'), rowCount: lines.length};
+}
+
+$('#incomeBody').addEventListener('click', async e => {
+ const msg = $('#csvMsg');
+ if (!ROWS && (e.target.id === 'dlCsv' || e.target.id === 'cpCsv')) return;
+ if (e.target.id === 'dlCsv') {
+  const {csv, rowCount} = csvText();
+  const filename = 'QNDX_Pocket_holdings.csv';
+  if (dl) {
+   try { await dl.save({filename, data: csv}); msg.textContent = `Saved ${bign(rowCount)} holdings.`; return; } catch (err) {}
+  }
+  const blob = new Blob(['\uFEFF' + csv], {type: 'text/csv;charset=utf-8'});
+  try {
+   const file = new File([blob], filename, {type: 'text/csv'});
+   if (navigator.canShare && navigator.canShare({files: [file]}) && navigator.share) {
+    await navigator.share({files: [file], title: 'QNDX Pocket Holdings'});
+    if (msg) msg.textContent = `Shared ${bign(rowCount)} holdings.`;
+    return;
+   }
+  } catch (err) {
+   if (err && err.name === 'AbortError') return;
+  }
+  try {
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement('a');
+   a.href = url; a.download = filename;
+   document.body.appendChild(a); a.click(); a.remove();
+   setTimeout(() => URL.revokeObjectURL(url), 30000);
+   if (msg) msg.textContent = `Downloaded ${bign(rowCount)} holdings.`;
+  } catch (err) {
+   if (msg) msg.textContent = 'Download blocked here. Tap Copy CSV instead.';
+  }
+ }
+ if (e.target.id === 'cpCsv') {
+  try {
+   const {csv, rowCount} = csvText();
+   await navigator.clipboard.writeText(csv);
+   if (msg) msg.textContent = `Copied ${bign(rowCount)} rows.`;
+  } catch (err) {
+   if (msg) msg.textContent = 'Clipboard blocked here.';
+  }
+ }
+});
+
+/* ---------- tabs ---------- */
+function toMain() { const y = $('main').getBoundingClientRect().top + window.scrollY - $('.tabs').offsetHeight; if (window.scrollY > y) window.scrollTo(0, y); }
+const TABS = ['holdings', 'world', 'income'];
+function go(t, push = true) {
+ if (t === 'breakdown') t = 'world';
+ if (!TABS.includes(t)) t = 'holdings';
+ S.tab = t;
+ for (const k of TABS) {
+  $('#' + k).hidden = k !== t;
+  const b = $('#t-' + k);
+  b.setAttribute('aria-selected', String(k === t));
+  b.tabIndex = k === t ? 0 : -1;
+ }
+ if (t === 'holdings') renderList();
+ else if (t === 'world') renderWorld();
+ else if (t === 'income') renderIncome();
+ if (push && location.hash !== '#' + t) { try { history.replaceState(null, '', '#' + t); } catch (e) {} }
+}
+for (const k of TABS) {
+ const btn = $('#t-' + k);
+ btn.addEventListener('click', () => { go(k); toMain(); });
+ btn.addEventListener('keydown', e => {
+  let idx = TABS.indexOf(S.tab);
+  if (e.key === 'ArrowRight') idx = (idx + 1) % TABS.length;
+  else if (e.key === 'ArrowLeft') idx = (idx + TABS.length - 1) % TABS.length;
+  else return;
+  e.preventDefault();
+  go(TABS[idx]);
+  $('#t-' + TABS[idx]).focus();
+ });
+}
+window.addEventListener('hashchange', () => go(location.hash.slice(1), false));
+
+/* ---------- instant embedded data load ---------- */
+function start() {
+ try {
+  const el = $('#qndx-holdings');
+  prep(JSON.parse(el.textContent));
+ } catch (err) {
+  $('#listArea').innerHTML = `<div class="empty"><p>Could not read embedded holdings (${esc(err && err.message || 'parse error')}).</p></div>`;
+ }
+}
+
+/* ---------- latest price (hosted page only: asks Claude, with web search) ---------- */
+let ask = null, liveCtl = null;
+function liveMsg(t, warn) { const m = $('#liveMsg'); m.textContent = t; m.hidden = !t; m.classList.toggle('warn', !!warn); }
+async function fetchYahooQndx(signal) {
+ const target = 'https://query1.finance.yahoo.com/v8/finance/chart/QNDX?range=10d&interval=1d';
+ const urls = [
+  target,
+  `https://corsproxy.io/?${encodeURIComponent(target)}`,
+  `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+  `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`
+ ];
+ const toET = u => {
+  const p = {};
+  new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date(u * 1000)).forEach(x => { p[x.type] = x.value; });
+  return `${p.year}-${p.month}-${p.day}`;
+ };
+ for (let i = 0; i < urls.length; i++) {
+  if (signal && signal.aborted) return null;
+  const ac = new AbortController();
+  const onA = () => ac.abort();
+  if (signal) signal.addEventListener('abort', onA, {once: true});
+  const tm = setTimeout(() => ac.abort(), i === 0 ? 2500 : 5500);
+  try {
+   const res = await fetch(urls[i], {signal: ac.signal, cache: 'no-store'});
+   if (!res.ok) continue;
+   const data = await res.json();
+   const r0 = data && data.chart && data.chart.result && data.chart.result[0];
+   if (!r0) continue;
+   const ts = r0.timestamp || [], cl = ((r0.indicators && r0.indicators.quote && r0.indicators.quote[0]) || {}).close || [];
+   const pts = [];
+   for (let j = 0; j < ts.length; j++) if (typeof cl[j] === 'number' && isFinite(cl[j]) && cl[j] > 0) pts.push({date: toET(ts[j]), close: Number(cl[j].toFixed(2))});
+   const mp = r0.meta && r0.meta.regularMarketPrice, mt = r0.meta && r0.meta.regularMarketTime;
+   if (typeof mp === 'number' && isFinite(mp) && mp > 0 && mt) {
+    const md = toET(mt), lp = pts[pts.length - 1];
+    if (!lp || md > lp.date) pts.push({date: md, close: Number(mp.toFixed(2))});
+    else if (md === lp.date) lp.close = Number(mp.toFixed(2));
+   }
+   if (!pts.length) continue;
+   const last = pts[pts.length - 1];
+   return {price: last.close, date: last.date, time: 'close', source: 'Yahoo Finance', url: 'https://finance.yahoo.com/quote/QNDX/'};
+  } catch (_) {} finally { clearTimeout(tm); if (signal) signal.removeEventListener('abort', onA); }
+ }
+ return null;
+}
+
+async function getLive() {
+ if (liveCtl) { liveCtl.abort(); return; }
+ const ctl = liveCtl = new AbortController(), L = latest();
+ $('#liveBtn').textContent = 'Looking up… tap to stop';
+ liveMsg('');
+ const wasPrice = S.price, wasSrc = S.src;
+ try {
+  let rec = await fetchYahooQndx(ctl.signal);
+  if (!rec && ask) {
+   const out = await ask([
+   'Look up the latest market price per share of the State Street SPDR Portfolio Nasdaq 100 ETF (ticker QNDX, listed on Nasdaq). Do not confuse it with QQQ, QQQM or the Nasdaq-100 index.',
+   'Prefer Yahoo Finance (finance.yahoo.com/quote/QNDX). If its quote is not from the most recent trading session, use another reliable quote page and name it.',
+   `Today is ${localIso()}. Use the last trade or official close, not NAV, bid, ask, or an intraday high or low.`,
+   'Reply with only JSON: {"price": number, "date": "YYYY-MM-DD", "time": "4:00 PM ET", "source": "Yahoo Finance", "url": "https://..."}. date is the day the price is from. Use "" for an unknown time.',
+   'If you cannot find a price from the last 5 days that you trust, reply {"price": null}.'
+  ].join('\n'), {webSearch: true, cache: false, signal: ctl.signal});
+  const t = out.text, m = t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1);
+  let q = null;
+  try { q = JSON.parse(m); } catch (e) {}
+  if (S.price !== wasPrice || S.src !== wasSrc) return;
+   rec = q && {price: Number(q.price), date: String(q.date), time: String(q.time || '').slice(0, 16), source: String(q.source || 'the web').slice(0, 40), url: /^https:\/\//.test(q.url || '') ? String(q.url) : ''};
+  }
+  if (S.price !== wasPrice || S.src !== wasSrc) return;
+  if (goodLive(rec)) { S.live = rec; S.price = rec.price; S.src = 'live'; sync(); all(); liveMsg(`Updated to ${usd(rec.price)}.`); }
+  else if (rec && rec.date === L.date && Math.abs(rec.price - L.price) < 0.015) { useLatest(); all(); liveMsg(`${fd(L.date)} is still the latest close.`); }
+  else liveMsg("Couldn't find a newer price to trust, so nothing changed. Check Yahoo Finance and type it in.", true);
+ } catch (err) {
+  const c = err && err.code;
+  if (ctl.signal.aborted || c === 'cancelled') liveMsg('');
+  else if (c === 'rate_limited') liveMsg('Too many lookups just now. Try again in a few minutes.', true);
+  else liveMsg("The lookup didn't work. Check Yahoo Finance and type the price in.", true);
+ } finally {
+  liveCtl = null;
+  $('#liveBtn').textContent = '↻ Get latest price';
+ }
+}
+$('#liveBtn').addEventListener('click', getLive);
+$('#autoLive').addEventListener('change', e => { S.auto = e.target.checked; save(); });
+
+async function extras() {
+ const host = window.claude && typeof window.claude.use === 'function' ? window.claude : null;
+ if (!host) return;
+ host.use('downloads').then(d => { dl = d || null; }).catch(() => {});
+ try {
+  const sm = await host.use('sample');
+  if (!sm || !(await sm.limits()).webSearch) return;
+  ask = sm;
+  $('#liveBtn').hidden = false; $('#autoWrap').hidden = false; $('#autoLive').checked = S.auto;
+  if (S.auto && S.src !== 'typed') getLive();
+ } catch (e) {}
+}
+
+load();
+applyTheme();
+if (S.src === 'built') useLatest(); else sync();
+start();
+renderTop();
+go(location.hash.slice(1) || 'holdings', false);
+extras();
+}
+</script>
+<!-- QNDX Pocket v2 · Dec 29, 2026 close · 101 holdings -->
+</body>
+</html>
