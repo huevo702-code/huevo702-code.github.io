@@ -228,25 +228,25 @@ const FUNDS = [
   id: 'FZROX', name: 'Fidelity ZERO Total Market Index Fund', file: 'FZROX_Pocket.html',
   key: 'fzrox-pocket:v1', color: 'var(--fzrox)', er: 0.00, holdings: '2,580 holdings (U.S. total market)',
   price: 25.57, prev: 25.66, date: '2026-12-29', prevDate: '2026-12-28', dps: 0.299195,
-  driveUrl: 'https://drive.google.com/file/d/1m_udvh_2aVqyWbgX3a5fc15kd-luiVLO/view'
+  liveUrl: 'https://huevo702-code.github.io/FZROX_Pocket.html'
  },
  {
   id: 'VT', name: 'Vanguard Total World Stock ETF', file: 'VT_Pocket.html',
   key: 'vt-pocket:v1', color: 'var(--vt)', er: 0.06, holdings: '9,996 global stocks (49 countries)',
   price: 150.06, prev: 150.49, date: '2026-12-29', prevDate: '2026-12-28', dps: 2.462500,
-  driveUrl: 'https://drive.google.com/file/d/1znUBYKoVTU4bsy7WRlc480nDA0weKcOj/view'
+  liveUrl: 'https://huevo702-code.github.io/VT_Pocket.html'
  },
  {
   id: 'FZILX', name: 'Fidelity ZERO International Index Fund', file: 'FZILX_Pocket.html',
   key: 'fzilx-pocket:v1', color: 'var(--fzilx)', er: 0.00, holdings: '2,149 ex-U.S. holdings (47 countries)',
   price: 15.44, prev: 15.45, date: '2026-12-29', prevDate: '2026-12-28', dps: 0.357000,
-  driveUrl: 'https://drive.google.com/file/d/1SWZ8D1NYD7fel7JbM9w-cpKSEMGaA3iu/view'
+  liveUrl: 'https://huevo702-code.github.io/FZILX_Pocket.html'
  },
  {
   id: 'QNDX', name: 'SPDR Portfolio Nasdaq 100 ETF', file: 'QNDX_Pocket_v2.html',
   key: 'qndx-pocket:v1', color: 'var(--qndx)', er: 0.10, holdings: '101 Nasdaq-100 stocks',
   price: 22.86, prev: 22.99, date: '2026-12-29', prevDate: '2026-12-28', dps: 0.116706,
-  driveUrl: 'https://drive.google.com/file/d/12ZCLhPhZ6tLaIqfQh7rYrxE1bLvppxKF/view'
+  liveUrl: 'https://huevo702-code.github.io/QNDX_Pocket_v2.html'
  }
 ];
 
@@ -387,7 +387,7 @@ function buildCards() {
     ${IS_HTTP
      ? `<button type="button" class="openbtn" data-open="${f.id}">Open full ${f.id} Pocket →</button>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><a class="dlbtn" href="./${encodeURIComponent(f.file)}" target="_blank" rel="noopener noreferrer">Full tab ↗</a><a class="dlbtn" href="./${encodeURIComponent(f.file)}" download="${esc(f.file)}">↓ Offline HTML</a></div>`
-     : `<a class="openbtn" style="text-decoration:none" href="${esc(f.driveUrl)}" target="_blank" rel="noopener noreferrer">Open ${f.id} on Drive ↗</a>
+     : `<a class="openbtn" style="text-decoration:none" href="${esc(f.liveUrl)}" target="_blank" rel="noopener noreferrer">Open ${f.id} Live ↗</a>
         <span style="font-size:12px;color:var(--muted)">Or open ${esc(f.file)} artifact</span>`
     }
    </div>
