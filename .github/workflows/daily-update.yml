@@ -1,0 +1,78 @@
+name: Daily After-Market Update (All 4 Pocket Apps)
+
+on:
+  schedule:
+    # Mon-Fri after U.S. close + Fidelity mutual fund NAV settlement:
+    # 00:15 UTC Tue-Sat = 8:15 PM EDT / 7:15 PM EST (5:15 PM PDT / 4:15 PM PST)
+    # 01:15 UTC Tue-Sat = 9:15 PM EDT / 8:15 PM EST (6:15 PM PDT / 5:15 PM PST)
+    # Script exits cleanly (no-op) if already updated or on U.S. market holidays.
+    - cron: '15 0 * * 2-6'
+    - cron: '15 1 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh even if latest date matches'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-pocket-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install --quiet requests
+
+      - name: Run after-market close update for FZROX, FZILX, VT, QNDX & Hub
+        id: run_update
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          set +e
+          python3 scripts/update_all.py --dir . $FORCE_FLAG > /tmp/update_summary.json
+          RC=$?
+          set -e
+          cat /tmp/update_summary.json
+          if [ "$RC" -eq 0 ]; then
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          elif [ "$RC" -eq 2 ]; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "Markets closed or already up to date — skipping commit."
+          else
+            exit "$RC"
+          fi
+
+      - name: Commit and push updated Pocket apps
+        if: steps.run_update.outputs.updated == 'true'
+        run: |
+          MSG=$(python3 -c '
+          import json
+          d = json.load(open("/tmp/update_summary.json"))["funds"]
+          asof = d["FZROX"]["asof"]
+          p_fz, p_vt, p_fi, p_qn = d["FZROX"]["price"], d["VT"]["price"], d["FZILX"]["price"], d["QNDX"]["price"]
+          print(f"Daily after-market update ({asof}): FZROX ${p_fz:.2f}, VT ${p_vt:.2f}, FZILX ${p_fi:.2f}, QNDX ${p_qn:.2f}")
+          ')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html FZROX_Pocket.html FZILX_Pocket.html VT_Pocket.html QNDX_Pocket_v2.html
+          if ! git diff --cached --quiet; then
+            git commit -m "$MSG"
+            git push origin main
+          fi
