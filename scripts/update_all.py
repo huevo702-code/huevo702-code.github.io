@@ -28,6 +28,8 @@ import requests
 from requests.adapters import HTTPAdapter
 
 ET = zoneinfo.ZoneInfo("America/New_York")
+YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+_host_ctr = 0
 
 
 def make_session(pool_size=26):
@@ -36,6 +38,29 @@ def make_session(pool_size=26):
     s.mount("https://", adapter)
     s.headers.update({"User-Agent": "Mozilla/5.0"})
     return s
+
+
+def yahoo_get(session, path, timeout=12, retries=4):
+    global _host_ctr
+    idx = _host_ctr
+    _host_ctr += 1
+    last_resp = None
+    for attempt in range(retries):
+        host = YAHOO_HOSTS[(idx + attempt) % len(YAHOO_HOSTS)]
+        url = f"https://{host}{path}"
+        try:
+            r = session.get(url, timeout=timeout)
+            if r.status_code == 200:
+                return r
+            last_resp = r
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(1.0 * (2 ** attempt))
+                continue
+            return r
+        except Exception:
+            if attempt < retries - 1:
+                time.sleep(0.8 * (attempt + 1))
+    return last_resp
 
 
 def fmt_usd(x, small_digits=4):
@@ -80,8 +105,10 @@ def d_full(iso):
 
 
 def fetch_fund_closes(session, sym, rng="1mo"):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d&events=div"
-    r = session.get(url, timeout=15)
+    path = f"/v8/finance/chart/{sym}?range={rng}&interval=1d&events=div"
+    r = yahoo_get(session, path, timeout=15, retries=5)
+    if r is None:
+        raise RuntimeError(f"Failed to fetch chart for {sym}")
     r.raise_for_status()
     res = r.json()["chart"]["result"][0]
     closes = {}
@@ -174,8 +201,8 @@ def update_fzrox(session, site_dir, force=False):
     def fetch_eq(h):
         sym = re.sub(r"\.([A-Z])$", r"-\1", h[1])
         try:
-            r = session.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=15d&interval=1d&events=div,split", timeout=12)
-            if r.status_code == 200:
+            r = yahoo_get(session, f"/v8/finance/chart/{sym}?range=15d&interval=1d&events=div,split", timeout=12, retries=3)
+            if r is not None and r.status_code == 200:
                 arr = r.json()["chart"]["result"]
                 if arr:
                     return h[1], arr[0]
@@ -183,7 +210,7 @@ def update_fzrox(session, site_dir, force=False):
             pass
         return h[1], None
 
-    with ThreadPoolExecutor(max_workers=24) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         data_map = dict(pool.map(fetch_eq, equities))
 
     updated, splits_found = [], []
@@ -392,8 +419,8 @@ def update_fzilx(session, site_dir, force=False):
             return cur, 1.0, 1.0
         sym = f"USD{cur}=X" if cur in ("EUR", "GBP", "AUD", "NZD") else f"{cur}=X"
         try:
-            r = session.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10d&interval=1d", timeout=12)
-            if r.status_code == 200:
+            r = yahoo_get(session, f"/v8/finance/chart/{sym}?range=10d&interval=1d", timeout=12, retries=3)
+            if r is not None and r.status_code == 200:
                 res = r.json()["chart"]["result"][0]
                 vals = [float(c) for c in res["indicators"]["quote"][0].get("close", []) if c is not None and c > 0]
                 if not vals and res["meta"].get("regularMarketPrice"):
@@ -406,7 +433,7 @@ def update_fzilx(session, site_dir, force=False):
             pass
         return cur, old_fx[cur], old_fx[cur]
 
-    with ThreadPoolExecutor(max_workers=20) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         fx_res = list(pool.map(fetch_fx, sorted(old_fx.keys())))
     new_fx = {c: lat for c, lat, _ in fx_res}
     prev_fx = {c: (new_fx[c] if c in ("AED", "QAR", "SAR") else prv) for c, _, prv in fx_res}
@@ -422,8 +449,8 @@ def update_fzilx(session, site_dir, force=False):
     yahoo_rows = [r for r in holdings if r[4] != "C" and not (r[1].endswith(".AD") or r[1].endswith(".PS"))]
     def fetch_eq(r):
         try:
-            resp = session.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{r[1]}?range=15d&interval=1d&events=div,split", timeout=12)
-            if resp.status_code == 200:
+            resp = yahoo_get(session, f"/v8/finance/chart/{r[1]}?range=15d&interval=1d&events=div,split", timeout=12, retries=3)
+            if resp is not None and resp.status_code == 200:
                 arr = resp.json()["chart"]["result"]
                 if arr:
                     return r[1], arr[0]
@@ -431,7 +458,7 @@ def update_fzilx(session, site_dir, force=False):
             pass
         return r[1], None
 
-    with ThreadPoolExecutor(max_workers=26) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         data_map = dict(pool.map(fetch_eq, yahoo_rows))
 
     updated, splits_found = [], []
@@ -668,8 +695,8 @@ def update_qndx(session, site_dir, force=False):
     def fetch_eq(row):
         sym = re.sub(r"\.([A-Z])$", r"-\1", row[1])
         try:
-            r = session.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=15d&interval=1d&events=div,split", timeout=12)
-            if r.status_code == 200:
+            r = yahoo_get(session, f"/v8/finance/chart/{sym}?range=15d&interval=1d&events=div,split", timeout=12, retries=3)
+            if r is not None and r.status_code == 200:
                 arr = r.json()["chart"]["result"]
                 if arr:
                     return row[1], arr[0]
@@ -677,7 +704,7 @@ def update_qndx(session, site_dir, force=False):
             pass
         return row[1], None
 
-    with ThreadPoolExecutor(max_workers=20) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         data_map = dict(pool.map(fetch_eq, holdings))
 
     updated, splits_found, movers = [], [], []
@@ -987,12 +1014,11 @@ def main():
     t0 = time.time()
     session = make_session(26)
 
-    results = {
-        "FZROX": update_fzrox(session, args.dir, force=args.force),
-        "FZILX": update_fzilx(session, args.dir, force=args.force),
-        "QNDX": update_qndx(session, args.dir, force=args.force),
-        "VT": update_vt(session, args.dir, force=args.force),
-    }
+    results = {}
+    results["VT"] = update_vt(session, args.dir, force=args.force)
+    results["QNDX"] = update_qndx(session, args.dir, force=args.force)
+    results["FZROX"] = update_fzrox(session, args.dir, force=args.force)
+    results["FZILX"] = update_fzilx(session, args.dir, force=args.force)
 
     any_updated = any(r["updated"] for r in results.values())
     if any_updated:

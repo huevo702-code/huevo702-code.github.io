@@ -286,10 +286,11 @@ def build_consolidated(site_dir):
     }
 
     fund_counts = [sum(1 for r in compact_rows if str(fi) in r[8]) for fi in range(4)]
+    latest_asof, latest_prev = max((fz_d, fz_pd), (fi_d, fi_pd), (vt_d, vt_pd), (qn_d, qn_pd))
 
     payload = {
-        "asof": fz_d,
-        "prevDate": fz_pd,
+        "asof": latest_asof,
+        "prevDate": latest_prev,
         "secs": UNIFIED_SECS,
         "countries": countries,
         "aliases": aliases,

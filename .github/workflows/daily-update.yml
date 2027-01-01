@@ -2,12 +2,17 @@ name: Daily After-Market Update (All 4 Pocket Apps)
 
 on:
   schedule:
-    # Mon-Fri after U.S. close + Fidelity mutual fund NAV settlement:
-    # 00:15 UTC Tue-Sat = 8:15 PM EDT / 7:15 PM EST (5:15 PM PDT / 4:15 PM PST)
-    # 01:15 UTC Tue-Sat = 9:15 PM EDT / 8:15 PM EST (6:15 PM PDT / 5:15 PM PST)
+    # Mon-Fri off-peak cron slots (non-:00/:15 minutes avoid GitHub Actions queue delays)
+    # covering both EST and EDT across U.S. 4:00 PM ET ETF close and ~6:47 PM ET Fidelity NAV settlement:
+    # 21:23 UTC Mon-Fri = 4:23 PM EST / 5:23 PM EDT (catches VT & QNDX right after U.S. close)
+    # 23:53 UTC Mon-Fri = 6:53 PM EST / 7:53 PM EDT (catches FZROX & FZILX right after Fidelity NAV settlement)
+    # 00:37 UTC Tue-Sat = 7:37 PM EST / 8:37 PM EDT (secondary Fidelity NAV check)
+    # 01:43 UTC Tue-Sat = 8:43 PM EST / 9:43 PM EDT (late-evening verification sweep)
     # Script exits cleanly (no-op) if already updated or on U.S. market holidays.
-    - cron: '15 0 * * 2-6'
-    - cron: '15 1 * * 2-6'
+    - cron: '23 21 * * 1-5'
+    - cron: '53 23 * * 1-5'
+    - cron: '37 0 * * 2-6'
+    - cron: '43 1 * * 2-6'
   workflow_dispatch:
     inputs:
       force:
@@ -65,7 +70,7 @@ jobs:
           MSG=$(python3 -c '
           import json
           d = json.load(open("/tmp/update_summary.json"))["funds"]
-          asof = d["FZROX"]["asof"]
+          asof = max(v["asof"] for v in d.values())
           p_fz, p_vt, p_fi, p_qn = d["FZROX"]["price"], d["VT"]["price"], d["FZILX"]["price"], d["QNDX"]["price"]
           print(f"Daily after-market update ({asof}): FZROX ${p_fz:.2f}, VT ${p_vt:.2f}, FZILX ${p_fi:.2f}, QNDX ${p_qn:.2f}")
           ')
