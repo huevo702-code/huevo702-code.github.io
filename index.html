@@ -1431,6 +1431,17 @@ function updateAsofPill() {
  }
 }
 
+function needsLiveCloseFallback() {
+ const now = new Date();
+ const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false
+ }).formatToParts(now).map(p => [p.type, p.value]));
+ if (parts.weekday === 'Sat' || parts.weekday === 'Sun') return false;
+ const todayEt = `${parts.year}-${parts.month}-${parts.day}`;
+ const hrEt = parseInt(parts.hour, 10) || 0;
+ return hrEt >= 16 && (!S.asof || S.asof < todayEt);
+}
+
 let lastAutoSyncMs = 0;
 async function refreshCloses(silent = false) {
  const btn = $('#refreshBtn'), msg = $('#syncMsg');
@@ -1438,7 +1449,7 @@ async function refreshCloses(silent = false) {
  let ok = 0, changed = 0;
  await Promise.all(FUNDS.map(async (f, i) => {
   const target = `https://query1.finance.yahoo.com/v8/finance/chart/${f.id}?range=10d&interval=1d`;
-  const urls = [target, `https://corsproxy.io/?${encodeURIComponent(target)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`, `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`];
+  const urls = [`https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`, `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`];
   for (const u of urls) {
    try {
     const res = await fetch(u, {cache: 'no-store'});
@@ -1519,7 +1530,7 @@ async function initPortfolioData(isPoll = false) {
   $('#dataStatus').textContent = `${bign(DATA.rows.length)} consolidated holdings ready (${fd(S.asof, true)} close)`;
   renderAll();
   updateAsofPill();
-  if (!isPoll) refreshCloses(true);
+  if (!isPoll && needsLiveCloseFallback()) refreshCloses(true);
  } catch (err) {
   if (!isPoll) {
    $('#dataStatus').textContent = 'Showing fund summary (open on GitHub Pages for full expandable holdings).';
@@ -1530,14 +1541,15 @@ async function initPortfolioData(isPoll = false) {
 
 document.addEventListener('visibilitychange', () => {
  if (document.visibilityState === 'visible' && Date.now() - lastAutoSyncMs > 300000) {
+  lastAutoSyncMs = Date.now();
   initPortfolioData(true);
-  refreshCloses(true);
+  if (needsLiveCloseFallback()) refreshCloses(true);
  }
 });
 setInterval(() => {
  if (document.visibilityState === 'visible') {
   initPortfolioData(true);
-  refreshCloses(true);
+  if (needsLiveCloseFallback()) refreshCloses(true);
  }
 }, 600000);
 
